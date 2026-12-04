@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#086b78">
+<meta name="description" content="Dein persönlicher kulturhistorischer Kroatien-Reiseführer für 8.–15. August 2027: Senj, Nehaj, die Frankopanenburgen und Haludovo.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kroatien 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<title>Kroatien 2027 – Dein persönlicher Reiseführer</title>
+<script src="data.js" defer></script>
+<script src="bonus-audio.js" defer></script>
+<script src="editorial-master.js" defer></script>
+<script src="story-audio.js" defer></script>
+<script src="walking-guide.js" defer></script>
+<script src="app.js" defer></script>
+<script src="katrin-audio.js" defer></script>
+<script src="katrin-player.js" defer></script>
+<script src="amala-offline.js" defer></script>
+<script src="final-update.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="topbar">
+  <button class="brand" type="button" data-action="tab" data-value="home" aria-label="Zur Startseite"><span class="brand-icon">✦</span><span><strong>ADRIA · 2027</strong><small>Dein Reisebegleiter</small></span></button>
+  <div class="top-actions"><span class="offline-indicator" id="connection" aria-live="polite">Offline-Texte</span><button class="icon-btn" type="button" data-action="settings" aria-label="Einstellungen öffnen"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></button></div>
+</header>
+<main id="content" aria-live="polite"></main>
+<nav class="tabbar" aria-label="Hauptnavigation">
+  <button type="button" data-action="tab" data-value="home" id="nav-home"><span class="tab-icon">⌂</span>Start</button>
+  <button type="button" data-action="tab" data-value="tours" id="nav-tours"><span class="tab-icon">▤</span>Touren</button>
+  <button type="button" data-action="tab" data-value="places" id="nav-places"><span class="tab-icon">♜</span>Orte</button>
+  <button type="button" data-action="tab" data-value="map" id="nav-map"><span class="tab-icon">◎</span>Karte</button>
+  <button type="button" data-action="tab" data-value="discover" id="nav-discover"><span class="tab-icon">◇</span>Extras</button>
+</nav>
+<div id="audioDock" class="audio-dock" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="settingsDialog" class="settings-dialog">
+  <form method="dialog" class="dialog-title"><strong>Einstellungen</strong><button class="icon-btn" aria-label="Schließen">✕</button></form>
+  <div id="settingsContent"></div>
+</dialog>
+</body>
+</html>
