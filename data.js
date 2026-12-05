@@ -2,18 +2,13 @@
 'use strict';
 const TRAVEL = {
   start: '2027-08-08', end: '2027-08-15', base: 'Novi Vinodolski, Kroatien',
-  dates: [
-    ['2027-08-08','Anreise','arrive'],['2027-08-09','Senj · Nehaj · Ledenice','t1'],
-    ['2027-08-10','Novi Vinodolski zu Fuß','t4'],['2027-08-11','Die Burgen des Vinodol','t2'],
-    ['2027-08-12','Frei','free'],['2027-08-13','Haludovo','t3'],
-    ['2027-08-14','Frei','free'],['2027-08-15','Abreise','depart']
-  ],
+  dates: [],
   tours: [
-    { id:'t1', name:'Senj & die Uskoken', subtitle:'Altstadt, Festung und das stille Ledenice', date:'2027-08-09', color:'#ce7055', duration:'6–7 Std. mit Pausen', drive:'Senj ca. 30–45 Min.; bei Augustverkehr mehr', stops:['senj','nehaj','ledenice'], optional:['svetijuraj','gradina','motelvratnik','utvrdavratnik'], schedule:[['09:00','Abfahrt ab Novi Vinodolski; Küstenstraße und Verkehr prüfen'],['09:40–11:10','Altstadt Senj: Cilnica, Dom, Stadtmauer und Kaffeepause'],['11:20–12:45','Festung Nehaj, Ausstellungen und Ausblick, wenn zugänglich'],['12:45–14:00','Mittagspause und entspannte Fahrt zurück Richtung Novi'],['14:15–15:00','Ledenice: Dorf und historische Schichten entdecken'],['optional','Gradina Ledenice über kurzen markierten Anstieg oder Sveti Juraj als separaten Abstecher'],['optional','Vratnik-Pass (Motel nur von außen, Bunker nur von der Straße): eigener Abstecher mit Zeitpuffer und Wetterprüfung']]},
-    { id:'t2', name:'Burgen der Frankopanen', subtitle:'Bribir, Drivenik und das mächtige Grad Grobnik', date:'2027-08-11', color:'#238a89', duration:'6–8 Std. mit Pausen', drive:'Grad Grobnik ggf. mehr als 60 Min. ab Novi; Verkehr prüfen', stops:['bribir','drivenik','grobnik'], optional:['grizane'], schedule:[['09:00–09:55','Bribir: Turan, Altstadt und Vinodoler Rechtsgeschichte'],['10:30–11:50','Drivenik: Burghof, Türme, Gelände und Blick ins Tal'],['12:00–13:00','Mittagessen und Ruhepause auf der Strecke'],['13:45–15:30','Grad Grobnik: Burg, Frankopanen, Zrinski und Dorfplatz'],['optional','Grižane-Belgrad, nur wenn Rückfahrt und Tagesform passen']]},
-    { id:'t3', name:'Haludovo: Glanz & Verfall', subtitle:'Ein Hotel zwischen Utopie, Casino und Ruine', date:'2027-08-13', color:'#2778a8', duration:'Halber Tag; mit Puffer', drive:'Krk-Brücke: ca. 45–70+ Min., Stau kann stark verlängern', stops:['haludovo'], optional:[], schedule:[['09:00','Abfahrt; Stau an der Krk-Brücke prüfen'],['10:00–11:30','Nur von öffentlichen, sicheren Bereichen an Strand und Promenade betrachten'],['11:30–12:30','Kaffeepause mit Blick aufs Meer, dann Rückfahrt'],['Hinweis','Keine Ruine betreten; Zustand und Zugangsregeln vor Ort beachten']]}
-,
-    { id:'t4', name:'Novi Vinodolski damals und heute', subtitle:'Von den Anfängen über die Achtziger und den Krieg bis in die Gegenwart', date:'2027-08-10', color:'#7a5aa6', duration:'ca. 3–4 Std. zu Fuß mit Pausen', drive:'Kein Auto nötig; Parkplatz in Zentrumsnähe vorab prüfen', stops:["novistadt", "novihafen", "novilisanj"], optional:[], schedule:[['09:30','Start im Zentrum: Überblick und Kaštel'],['10:15–11:15','Kirchen, Altstadt und Mažuranić-Haus'],['11:15–12:30','Hafen und Inselchen San Marino; Bootsfahrt nur nach vorheriger Prüfung'],['12:30–14:00','Mittagspause am Strand'],['14:00–16:00','Lišanj, Strand, Post, die Achtziger, der Krieg und heute'],['Hinweis','Zeiten sind Vorschläge. Öffnungszeiten von Museum, Kirchen und Booten vor Ort prüfen.']]}
+    { id:'t1', name:'Senj & die Uskoken', subtitle:'Altstadt, Festung Nehaj, Vratnik-Pass und Sveti Juraj', color:'#ce7055', duration:'ca. 8 Std. insgesamt', breakdown:'Vor Ort ca. 4 Std. 10 Min. · Fahrt ca. 3 Std. · Mittag ca. 1 Std.', drive:'Novi–Senj ca. 45 Min. (ca. 40 km); danach Vratnik und Sveti Juraj; bei Augustverkehr mehr', stops:['senj','nehaj','motelvratnik','utvrdavratnik','svetijuraj'], optional:[], schedule:[['08:30','Abfahrt ab Novi Vinodolski; Küstenstraße und Verkehr prüfen'],['09:15–10:40','Altstadt Senj: Cilnica, Dom, Stadtmauer (ca. 45 Min. Fahrt ab Novi)'],['10:40–12:00','Festung Nehaj, Ausstellung und Ausblick'],['12:00–13:00','Mittagspause in Senj'],['13:25–13:45','Vratnik-Pass: Motel Vratnik nur von außen (ca. 25 Min. Fahrt von Senj)'],['13:45–14:15','Utvrda Vratnik: Bunker und Schlacht 1945 nur von der Straße'],['15:00–15:35','Sveti Juraj: Fischerhafen (ca. 45 Min. Fahrt über Senj)'],['15:35–16:40','Rückfahrt nach Novi (ca. 65 Min.)'],['Hinweis','Zeiten sind Vorschläge. Die Fahrzeiten sind Schätzungen, keine Live-Verkehrsdaten.']]},
+    { id:'t2', name:'Burgen der Frankopanen', subtitle:'Bribir, Grižane, Drivenik und das mächtige Grad Grobnik', color:'#238a89', duration:'ca. 8 Std. insgesamt', breakdown:'Vor Ort ca. 4 Std. 30 Min. · Fahrt ca. 2 Std. 15 Min. · Mittag ca. 1 Std.', drive:'Bribir nur ca. 8 km von Novi; Grad Grobnik ca. 1 Std. zurück nach Novi', stops:['bribir','grizane','drivenik','grobnik'], optional:[], schedule:[['09:00','Abfahrt ab Novi Vinodolski'],['09:15–10:10','Bribir: Turan, Altstadt und Vinodoler Rechtsgeschichte'],['10:20–11:00','Grižane-Belgrad: Dorf unter den Felsen (ca. 10 Min. Fahrt)'],['11:10–12:25','Drivenik: Burghof, Türme und Blick ins Tal (ca. 10 Min. Fahrt)'],['12:25–13:25','Mittagessen und Ruhepause'],['14:05–15:45','Grad Grobnik: Burg, Frankopanen, Zrinski und Dorfplatz (ca. 40 Min. Fahrt)'],['15:45–16:45','Rückfahrt nach Novi (ca. 60 Min.)'],['Hinweis','Zeiten sind Vorschläge. Bei Stau Richtung Rijeka mehr Zeit einplanen.']]},
+    { id:'t3', name:'Haludovo: Glanz & Verfall', subtitle:'Ein Hotel zwischen Utopie, Casino und Ruine', color:'#2778a8', duration:'ca. 4,5 Std. insgesamt', breakdown:'Vor Ort ca. 1 Std. 40 Min. · Fahrt ca. 2 Std. 10 Min. · Kaffeepause ca. 30 Min.', drive:'Krk-Brücke: ca. 45–70+ Min. einfach, Stau kann stark verlängern', stops:['haludovo'], optional:[], schedule:[['09:00','Abfahrt; Stau an der Krk-Brücke prüfen'],['10:05–11:45','Nur von öffentlichen, sicheren Bereichen an Strand und Promenade betrachten'],['11:45–12:15','Kaffeepause mit Blick aufs Meer'],['12:15–13:20','Rückfahrt nach Novi'],['Hinweis','Keine Ruine betreten; Zustand und Zugangsregeln vor Ort beachten.']]},
+    { id:'t4', name:'Novi Vinodolski damals und heute', subtitle:'Von den Anfängen über die Achtziger und den Krieg bis in die Gegenwart', color:'#7a5aa6', duration:'ca. 7 Std. mit Mittag, in zwei Teilen machbar', breakdown:'Teil A (Altstadt, Hafen) ca. 3 Std. · Teil B (Lišanj) ca. 3 Std. 15 Min. · Mittag ca. 1 Std.', drive:'Kein Auto nötig; Parkplatz in Zentrumsnähe vorab prüfen', stops:['novistadt','novihafen','novilisanj'], optional:[], schedule:[['09:30–11:20','Teil A: Kaštel, Kirchen, Altstadt und Mažuranić-Haus'],['11:30–12:40','Teil A: Hafen und Inselchen San Marino; Bootsfahrt nur nach vorheriger Prüfung'],['12:40–13:40','Mittagspause am Strand'],['14:00–17:15','Teil B: Lišanj, Strand, Post, die Achtziger, der Krieg und heute'],['Hinweis','Teil A und Teil B lassen sich auch auf Vormittag und Abend legen. Öffnungszeiten von Museum, Kirchen und Booten vor Ort prüfen.']]},
+    { id:'t5', name:'Ledenice und die Burg Gradina', subtitle:'Altes Dorf und kurzer Aufstieg zur Burgruine', color:'#6b8e23', duration:'ca. 2,5 Std. insgesamt', breakdown:'Vor Ort ca. 1 Std. 40 Min. · Fahrt ca. 30 Min. · Puffer', drive:'Ledenice nur 8,7 km von Novi, ca. 15 Min. einfach', stops:['ledenice','gradina'], optional:[], schedule:[['09:00','Abfahrt ab Novi Vinodolski (ca. 15 Min.)'],['09:15–10:00','Ledenice: Dorf und historische Schichten'],['10:05–11:00','Burgruine Gradina: kurzer, steiniger Aufstieg ab Parkplatz am runden Friedhof'],['11:00–11:15','Rückfahrt nach Novi'],['Hinweis','Feste Schuhe. Gut kombinierbar mit Strandzeit oder Teil B von Tour 4.']]}
   ]
 };
 const SOURCES = [
@@ -125,7 +120,7 @@ const PLACES = [
  ]
 },
 {
- id:'ledenice',name:'Dorf Ledenice',label:'Altes Dorf und Frankopanenlandschaft',tour:'t1',required:true,min:45,lat:45.13688,lon:14.84286,coordsNote:'Postamt Ledenice, nach OpenStreetMap / Mapcarta; ungefähr 190 m von Dorfkirche',nav:'Ledenice, 51251 Novi Vinodolski, Croatia',image:'ledenice',photos:[pic('Kastel Ledenice.JPG','Croq','CC BY-SA 3.0'),pic('Ledenice Castle, Croatia.JPG','Podzemnik','Lizenz siehe Dateiseite')],sources:['s11','s12','s5'],
+ id:'ledenice',name:'Dorf Ledenice',label:'Altes Dorf und Frankopanenlandschaft',tour:'t5',required:true,min:45,lat:45.13688,lon:14.84286,coordsNote:'Postamt Ledenice, nach OpenStreetMap / Mapcarta; ungefähr 190 m von Dorfkirche',nav:'Ledenice, 51251 Novi Vinodolski, Croatia',image:'ledenice',photos:[pic('Kastel Ledenice.JPG','Croq','CC BY-SA 3.0'),pic('Ledenice Castle, Croatia.JPG','Podzemnik','Lizenz siehe Dateiseite')],sources:['s11','s12','s5'],
  intro:'Ledenice ist ein besonders stilles Stück Vinodol. Unter der weithin sichtbaren Gradina liegt das bewohnte Dorf mit seiner Pfarrkirche. Es ist der Ort, an dem man Alltagslandschaft, Grenzgeschichte und die Erinnerungen an die frühere Höhenstadt zusammendenken kann.',
  history:[
  'Ledenice wird 1248 erstmals schriftlich genannt, während der besiedelte Hügel wahrscheinlich ältere Wurzeln besitzt. Die Nähe zu historischen Verkehrswegen zwischen Küste und Hinterland macht seine Stellung plausibel.',
@@ -146,7 +141,7 @@ const PLACES = [
  ]
 },
 {
- id:'gradina',name:'Burgruine Gradina Ledenice',label:'Optionaler Aufstieg · eigener Audioguide',tour:'t1',required:false,min:55,lat:45.1298667,lon:14.8363833,coordsNote:'Burgruine: GPS nach PPF, bestätigt durch OSM; Wegstart Parkplatz Okruglo groblje separat',nav:'Okruglo groblje, Ledenice, Novi Vinodolski, Croatia',endNav:'Gradina Ledenice, Croatia',image:'ledenice',photos:[pic('Stari grad Ledenice.jpg','TheFlag','CC BY-SA 4.0'),pic('Ledenice Castle, Croatia (9).JPG','Podzemnik','Lizenz siehe Dateiseite')],sources:['s11','s12','s13','s14','s24','s25'],
+ id:'gradina',name:'Burgruine Gradina Ledenice',label:"Kurzer Aufstieg zur Burgruine",tour:'t5',required:true,min:55,lat:45.1298667,lon:14.8363833,coordsNote:'Burgruine: GPS nach PPF, bestätigt durch OSM; Wegstart Parkplatz Okruglo groblje separat',nav:'Okruglo groblje, Ledenice, Novi Vinodolski, Croatia',endNav:'Gradina Ledenice, Croatia',image:'ledenice',photos:[pic('Stari grad Ledenice.jpg','TheFlag','CC BY-SA 4.0'),pic('Ledenice Castle, Croatia (9).JPG','Podzemnik','Lizenz siehe Dateiseite')],sources:['s11','s12','s13','s14','s24','s25'],
  intro:'Die verfallene Höhenstadt ist die eindrucksvollste historische Ergänzung zu Ledenice. Der kurze Aufstieg ist freiwillig und führt über unebenes Gelände. Am besten zunächst den mit dem Auto erreichbaren Startpunkt beim runden Friedhof ansteuern.',
  walk:{start:'Parkmöglichkeit bei Okruglo groblje und Aussichtspunkt Gradina; Zufahrts- und Parkplatzlage vor Ort prüfen.',fromParking:'Laut PPF markierter Weg von der Informationstafel am Parkplatz bis zur Ruine: „wenige Minuten“. Eine exakte Weglänge und Höhenmeterdifferenz ab genau diesem Parkplatz wurden nicht verlässlich publiziert.',alternative:'Die stangen-/wegenetzbasierte Route auf HeritageMap nennt 806 m einfach, +47 m, 13 Min. bergauf, 10 Min. zurück. Der berechnete Startpunkt ist NICHT nachweislich der PPF-Parkplatz; Werte gelten nur für diese alternative Berechnung.',osm:'OSM verzeichnet den runden Friedhof ungefähr 240 m Luftlinie nordwestlich der Ruine. Luftlinie ist keine Wegstrecke. Eine GPS-Aufzeichnung eines anderen Rundwegs nennt ca. 2,08 km hin und zurück und +87 m — ebenfalls anderer Startpunkt.',elevation:'Gipfel etwa 378–381 m über Meer. Die 260 m des heutigen Dorfes sind nicht die Höhe des Burghügels.',terrain:'Markierte, teils steinige und exponierte Pfade; rutschiger Schotter, Stufen/Steine und fehlende Geländer möglich. Kein Rollstuhlweg, bei Hitze oder Bora nicht geeignet.',recommended:'Vom Parkplatz etwa 5–15 Min. bergauf als großzügiger, nicht amtlicher Zeitpuffer; mit Ruine/Friedhof/Fotos rund 45–70 Min. einplanen. Bei Unsicherheit vor Ort umkehren.',sourceUrl:'https://ppf.com.hr/stari-grad-ledenice/'},
  history:[
@@ -171,7 +166,7 @@ const PLACES = [
  ]
 },
 {
- id:'svetijuraj',name:'Sveti Juraj',label:'Optional · kleiner Fischerhafen',tour:'t1',required:false,min:35,lat:44.92854,lon:14.91963,coordsNote:'Siedlungsmittelpunkt nach OpenStreetMap',nav:'Luka Sveti Juraj, Sveti Juraj, Senj, Croatia',image:'sea',photos:[],sources:['s28'],
+ id:'svetijuraj',name:'Sveti Juraj',label:"Kleiner Fischerhafen",tour:'t1',required:true,min:35,lat:44.92854,lon:14.91963,coordsNote:'Siedlungsmittelpunkt nach OpenStreetMap',nav:'Luka Sveti Juraj, Sveti Juraj, Senj, Croatia',image:'sea',photos:[],sources:['s28'],
  intro:'Ein kleiner Hafen südlich von Senj: weniger Denkmaldichte als in Senj, aber ein schöner Ort, um die Landschaft der Velebitküste ohne langen Spaziergang wahrzunehmen.',
  history:['Sveti Juraj liegt am Velebitkanal und entwickelte sich als Küstensiedlung mit Hafen- und Fischereifunktion. Der heutige Ort zeigt eher gewachsene Alltagslandschaft als ein geschlossenes mittelalterliches Monument.','Die Region gehörte lange zum Spannungsfeld zwischen Küstenhandel, Gebirgshinterland und politischen Grenzverschiebungen. Spezifische Baujahre einzelner Häuser sind ohne denkmalfachliche Einzelnachweise nicht seriös anzugeben.'],
  sights:[{name:'Hafen und Uferbereich',text:'Der Hafen verdeutlicht, wie kleine Küstensiedlungen Schutzbuchten nutzten. Das Meer war Transportweg und Lebensunterhalt.',look:'Am Kai den Blick nach Norden Richtung Senj und über den Kanal richten. Auf Verkehr am Hafen achten.',nav:'Luka Sveti Juraj, Croatia'},{name:'Kirche St. Georg',text:'Die Kirche ist dem heiligen Georg gewidmet, dem der Ort seinen Namen verdankt. Für genauere Bauphasen vor Ort die Hinweise an der Kirche beachten.',look:'Fassade und Stellung des Gotteshauses im Dorf betrachten.',nav:'Crkva svetog Jurja mučenika, Sveti Juraj, Croatia'}],
@@ -181,9 +176,9 @@ const PLACES = [
 {
  "id": "motelvratnik",
  "name": "Motel Vratnik (Abandoned Hotel)",
- "label": "Optional · Lost Place nur von außen",
+ "label": "Lost Place nur von außen",
  "tour": "t1",
- "required": false,
+ "required": true,
  "min": 20,
  "lat": 44.97803,
  "lon": 14.98567,
@@ -239,9 +234,9 @@ const PLACES = [
 {
  "id": "utvrdavratnik",
  "name": "Utvrda Vratnik (Bunker und Schlacht 1945)",
- "label": "Optional · Kriegsgeschichte an der Passhöhe",
+ "label": "Kriegsgeschichte an der Passhöhe",
  "tour": "t1",
- "required": false,
+ "required": true,
  "min": 30,
  "lat": 44.97864,
  "lon": 14.98547,
@@ -652,7 +647,7 @@ const PLACES = [
  ]
 },
 {
- id:'grizane',name:'Grižane-Belgrad',label:'Optional · Dorf und Burgreste',tour:'t2',required:false,min:40,lat:45.2046333,lon:14.7185,coordsNote:'PPF Koordinate für Festungsbereich Grižane',nav:'Grižane-Belgrad, Vinodolska općina, Croatia',image:'bribir',photos:[],sources:['s17','s26','s29'],
+ id:'grizane',name:'Grižane-Belgrad',label:"Dorf und Burgreste unter den Felsen",tour:'t2',required:true,min:40,lat:45.2046333,lon:14.7185,coordsNote:'PPF Koordinate für Festungsbereich Grižane',nav:'Grižane-Belgrad, Vinodolska općina, Croatia',image:'bribir',photos:[],sources:['s17','s26','s29'],
  intro:'Ein zusätzliches historisches Dorf mit Burgresten, das ebenfalls zum Frankopanen-Vinodol gehört. Als optionaler Stopp lohnt es vor allem, wenn genügend Zeit bleibt; unebene Zugänge zur Ruine sind kein Muss.',
  history:['Grižane gehörte 1288 wie Bribir und Drivenik zu den neun Orten des Vinodoler Gesetzbuchs. Die Herrschaft der Fürsten von Krk und späteren Frankopanen prägte seine befestigte Gestalt.','Der mittelalterliche Befestigungsbereich wurde im Lauf der Jahrhunderte verändert und ist heute nur noch teilweise erhalten. Der Ortsname und die Architektur sind mit der Topografie des Vinodol eng verbunden.','Grižane-Belgrad steht auch für kirchliche Ortsgeschichte und die gewachsene Siedlungsstruktur; nicht jeder historisch interessante Punkt muss eine vollständig erhaltene Burg sein.'],
  sights:[{name:'Ruinenbereich Grižane',text:'Reste der mittelalterlichen Befestigung; die Wegverhältnisse zur Ruine können steil und steinig sein.',look:'Nur von bequem und legal erreichbaren Stellen schauen; kein Aufstieg bei schlechter Trittsicherheit.',nav:'Kaštel Grižane, Croatia'},{name:'Historischer Dorfkern',text:'Steinhäuser und Kirchenumfeld veranschaulichen den ländlichen Alltag im ehemaligen Herrschaftsgebiet.',look:'Öffentliche Dorfwege nutzen und Bauformen mit Bribir vergleichen.',nav:'Grižane-Belgrad, Croatia'}],
