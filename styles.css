@@ -189,3 +189,7 @@ body.has-player{padding-bottom:calc(260px + env(safe-area-inset-bottom))}
 
 @media (prefers-color-scheme:dark){.tour-offline,.tour-offline p,.tour-offline .off-count{color:#e8f3f3!important}.tour-offline .eyebrow{color:#7fd6d0}.tour-offline .btn.soft{color:#103e4c}}
 .detail-hero{min-height:0}.detail-hero img{height:190px}
+
+.tour-head .tour-pad{color:#103e4c}.tour-head .tour-pad p{color:#3f5a5e}.tour-head .tour-pad .kicker,.tour-head .tour-pad .tour-stops{color:#0a5560}
+.tint-t1{background:#fbe6d8}.tint-t2{background:#dcefe9}.tint-t3{background:#dcebf2}.tint-t4{background:#e8e2f3}.tint-t5{background:#f6e4dc}
+.tour-head .tour-pad .btn.soft{background:rgba(255,255,255,.7)}.tour-head .tour-pad .btn.ghost{background:rgba(255,255,255,.45)}
