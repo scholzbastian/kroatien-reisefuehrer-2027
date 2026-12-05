@@ -2,6 +2,21 @@
 (()=>{
 'use strict';
 const e=s=>h(String(s==null?'':s));
+/* ---- Selbstprüfung: sind alle Dateien auf Stand "Nachtrag 7"? ---- */
+const miss=[];
+try{if(!TRAVEL.tours.some(x=>x.id==='t5'))miss.push('data.js');}catch{miss.push('data.js')}
+if(typeof doneBox==='undefined')miss.push('tour-update.js');
+try{if(typeof label!=='function'||!/Tour /.test(label(PLACES[0])))miss.push('app.js')}catch{miss.push('app.js')}
+try{if(getComputedStyle(document.documentElement).getPropertyValue('--nachtrag').trim()!=='9')miss.push('styles.css')}catch{}
+async function repair(){try{const ks=await caches.keys();for(const k of ks.filter(k=>k.startsWith('kroatien2027-cache-'))){const c=await caches.open(k);for(const r of await c.keys()){if(/\.mp3($|\?)/i.test(r.url))continue;try{const f=await fetch(r.url+(r.url.includes('?')?'&':'?')+'r='+Date.now(),{cache:'reload'});if(f.ok)await c.put(r,f)}catch{}}}}catch{}}
+if(miss.length){
+ let tried=false;try{tried=sessionStorage.getItem('k27-repair')==='1'}catch{}
+ if(!tried){try{sessionStorage.setItem('k27-repair','1')}catch{}repair().then(()=>location.reload());return}
+ const bar=document.createElement('div');bar.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#b3412b;color:#fff;padding:10px 14px;font:600 14px system-ui';
+ bar.innerHTML='Die App ist nur teilweise aktualisiert. Es fehlt: '+miss.join(', ')+'. Bitte diese Dateien auf GitHub hochladen und die App neu öffnen. <button style="margin-left:8px;padding:4px 10px" id="k27fix">Neu laden</button>';
+ document.body.prepend(bar);document.getElementById('k27fix').onclick=()=>{try{sessionStorage.removeItem('k27-repair')}catch{}repair().then(()=>location.reload())};return;
+}
+
 /* ---- Touren-Seite ---- */
 window.renderToursPage=function(){
  return `<div class="page"><div class="eyebrow">Fünf Touren · du entscheidest, wann</div><h1>Meine Touren</h1>
@@ -27,7 +42,7 @@ window.renderTour=function(id){
 };
 /* ---- Extras ---- */
 const CATS=[['essen','Essen'],['cafe','Café · Eis'],['regen','Regen'],['feste','Feste · Märkte'],['schiff','Schiff']];
-const INTRO={essen:'Kroatische Lokale rund um Novi. Bewertungen und Preisklasse stammen von Tripadvisor (Stand 05.12.2026). Fast alle Lokale liegen in der mittleren Preisklasse; ein Restaurant ist also nicht automatisch teuer. Ćevapčići, Ražnjići oder Oktopus bitte in der Karte vor Ort suchen.',cafe:'Cafés, Bars und Eisdielen aus deinem Entdeckerkatalog.',regen:'Museen und Indoor-Ziele für Regentage. Fahrzeiten ab Novi, teils geschätzt. Öffnung für August 2027 vorab prüfen.',feste:'Veranstaltungen für August 2027 stehen oft noch nicht fest. Datum prüfen, bevor du planst.',schiff:'Nur bei passendem Wetter und ruhiger See, nicht als Regenprogramm.'};
+const INTRO={essen:'Bewertung und Preisklasse nach Tripadvisor (Stand 05.12.2026). Fast alle liegen in der mittleren Preisklasse. Ćevapčići, Ražnjići oder Oktopus bitte vor Ort in der Karte suchen.',cafe:'Cafés, Bars und Eisdielen aus deinem Entdeckerkatalog.',regen:'Museen und Indoor-Ziele für Regentage. Fahrzeiten ab Novi, teils geschätzt. Öffnung für August 2027 vorab prüfen.',feste:'Veranstaltungen für August 2027 stehen oft noch nicht fest. Datum prüfen, bevor du planst.',schiff:'Nur bei passendem Wetter und ruhiger See, nicht als Regenprogramm.'};
 let exCat='essen';
 const TK='kroatien2027-termine';
 let TERM=null,TERM_LIVE=false;
@@ -37,18 +52,20 @@ const fmtD=d=>{const m=String(d||'').match(/^(\d{4})-(\d\d)-(\d\d)/);return m?`$
 function loadTermine(){try{fetch('termine.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.items){TERM=j;TERM_LIVE=true;try{localStorage.setItem(TK,JSON.stringify(j))}catch{}if(state.page==='discover')render()}}).catch(()=>{})}catch{}}
 loadTermine();
 function exCard(x){
- return `<article class="card ex-card"><div class="card-pad"><div class="tools-row"><span class="pill">${e(x.grp)}</span>${x.dist?`<span class="pill">🚗 ${e(x.dist)}</span>`:''}</div>
- <h3>${e(x.name)}</h3><p class="fine ex-tag">${e(x.tag)}</p><p>${e(x.text)}</p>
- ${x.rating?`<p class="ex-rating">★ ${e(x.rating)}${x.preis?` · Preis ${e(x.preis)} (mittel)`:''}</p>`:''}${(()=>{const it=TERM.items[x.name];if(!it)return '';const v=[it.termin,it.zeiten,it.note].filter(Boolean).join(' · ');return v?`<p class="ex-term">📅 ${e(v)} <small>(Stand ${e(fmtD(it.stand||TERM.stand))})</small></p>`:''})()}${x.hint?`<p class="fine"><b>Hinweis:</b> ${e(x.hint)}</p>`:''}${x.tel?`<p class="fine">Telefon: <a href="tel:${attr(x.tel.replace(/[^+\d]/g,''))}">${e(x.tel)}</a></p>`:''}
- <div class="link-row">${x.links.map(([a,u])=>`<a class="btn small ghost" href="${attr(u)}" target="_blank" rel="noopener noreferrer">${e(a)}</a>`).join('')}</div></div></article>`;
+ const it=TERM.items[x.name];const term=it?[it.termin,it.zeiten,it.note].filter(Boolean).join(' · '):'';
+ const sub=[x.tag,x.dist?'🚗 '+x.dist:''].filter(Boolean).join(' · ');
+ const meta=x.rating?`★ ${x.rating.split(' (')[0].replace(' von 5','')}${x.preis?' · '+x.preis:''}`:(term&&x.cat!=='essen'?'📅 '+term:'');
+ return `<details class="ex-row"><summary><span class="ex-sum"><strong>${e(x.name)}</strong><small>${e(sub)}</small></span>${meta?`<span class="ex-meta">${e(meta)}</span>`:''}</summary>
+ <div class="ex-body"><p>${e(x.text)}</p>${x.rating?`<p class="ex-rating">★ ${e(x.rating)}${x.preis?` · Preis ${e(x.preis)} (mittel)`:''}</p>`:''}${term?`<p class="ex-term">📅 ${e(term)} <small>(Stand ${e(fmtD(it.stand||TERM.stand))})</small></p>`:''}${x.hint?`<p class="fine"><b>Hinweis:</b> ${e(x.hint)}</p>`:''}${x.tel?`<p class="fine">Telefon: <a href="tel:${attr(x.tel.replace(/[^+\d]/g,''))}">${e(x.tel)}</a></p>`:''}
+ <div class="link-row">${x.links.map(([a,u])=>`<a class="btn small ghost" href="${attr(u)}" target="_blank" rel="noopener noreferrer">${e(a)}</a>`).join('')}</div></div></details>`;
 }
 window.renderDiscover=function(){
  const list=(typeof EXTRAS!=='undefined'?EXTRAS:[]).filter(x=>x.cat===exCat);const groups=[...new Set(list.map(x=>x.grp))];
- return `<div class="page"><div class="page-header"><div class="eyebrow">Mehr entdecken</div><h1>Extras</h1><p class="muted">Essen, Café und Eis, Ideen für Regentage, Feste und Schiffsausflüge. Die Links brauchen Internet.</p></div>
+ return `<div class="page"><div class="page-header"><div class="eyebrow">Mehr entdecken</div><h1>Extras</h1><p class="muted">Tippe einen Eintrag an. Die Links brauchen Internet.</p></div>
  <div class="filter-bar">${CATS.map(([k,n])=>btn(n,'ex-cat',k,exCat===k?'primary small':'ghost small')).join('')}</div>
  <div class="notice sand"><p>${e(INTRO[exCat])}</p></div>
  ${['feste','regen','schiff'].includes(exCat)?`<p class="fine">Termine und Öffnungszeiten: Stand ${e(fmtD(TERM.stand))}. ${TERM_LIVE?'Heute online aktualisiert.':'Die App holt beim Öffnen mit Internet neue Angaben, sobald sie veröffentlicht sind.'}</p>`:''}
- ${groups.map(g=>`<h2 class="subheading">${e(g)}</h2><div class="two-col">${list.filter(x=>x.grp===g).map(exCard).join('')}</div>`).join('')}
+ ${groups.map(g=>`<h3 class="ex-group">${e(g)}</h3><div class="ex-list">${list.filter(x=>x.grp===g).map(exCard).join('')}</div>`).join('')}
  <details class="content-fold" style="margin-top:22px"><summary>Orte in meiner Nähe (GPS)</summary><div class="actions">${btn('◎ GPS-Standort einmalig abfragen','near','','primary')}${btn('Alle Orte auf Karte','tab','map','ghost')}</div><div style="margin:14px 0">${nearbyList()}</div></details></div>`;
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-action="ex-cat"]');if(!b)return;exCat=b.dataset.value;render();window.scrollTo({top:0})});
@@ -85,5 +102,22 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-action]'
  else if(a==='place'||a==='tab'||a==='tour'||a==='walk-start'){readMode=false}
 },true);
 document.addEventListener('input',ev=>{if(ev.target.id==='placeSearch'&&state.page==='places'){orteSuche=ev.target.value;const pos=ev.target.selectionStart;render();const i=document.getElementById('placeSearch');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch{}}}},true);
+
+/* ---- Startseite: Wetter-Entscheidung, Fortschritt, Player ---- */
+const _home2=renderHome;
+renderHome=function(){
+ const old=_home2();const hero=(old.match(/<section class="hero">[\s\S]*?<\/section>/)||[''])[0];
+ const done=TRAVEL.tours.filter(x=>isDone(x.id)).length,n=TRAVEL.tours.length,nxt=TRAVEL.tours.find(x=>!isDone(x.id));
+ let last=null;try{const l=JSON.parse(localStorage.getItem('kroatien2027-hoerliste'))||[];last=l.find(x=>byId(x.place))||null}catch{}
+ const sun=nxt?`<button type="button" class="weather-btn sun" data-action="tour" data-value="${attr(nxt.id)}"><span class="w-ico">☀️</span><strong>Schönes Wetter</strong><small>Nächste Tour: ${e(nxt.name)}</small><small>${e(nxt.duration)}</small></button>`
+  :`<button type="button" class="weather-btn sun" data-action="tab" data-value="tours"><span class="w-ico">✅</span><strong>Alles erledigt</strong><small>Alle Touren ansehen</small></button>`;
+ const rain=`<button type="button" class="weather-btn rain" data-action="regen-go" data-value=""><span class="w-ico">🌧️</span><strong>Regen</strong><small>Museen und Ideen für drinnen</small></button>`;
+ const player=last?`<div class="today-card player-card"><div class="eyebrow">Weiterhören</div><div class="player-row"><div class="player-text"><strong>${e(last.title)}</strong><small>${e(byId(last.place).name)}</small></div>${btn('▶','play-chapter',last.place+':'+last.index,'primary','aria-label="Abspielen"')}</div><div class="actions" style="margin-top:8px">${btn('Alle Audioguides','tab','audio','ghost small')}</div></div>`
+  :`<div class="today-card player-card"><div class="eyebrow">Audioguides</div><p class="muted" style="margin:6px 0 10px">Noch nichts gehört. Die Geschichten findest du hier und bei jedem Ort in der Tour.</p>${btn('Audioguides öffnen','tab','audio','primary small')}</div>`;
+ return `${hero}<div class="intro-section content-width"><div class="eyebrow home-q">Wie ist das Wetter heute?</div><div class="weather-grid">${sun}${rain}</div>
+ <div class="progress-card"><div class="progress-top"><strong>${done} von ${n} Touren erledigt</strong>${btn('Alle Touren','tab','tours','ghost small')}</div><div class="progress-bar"><span style="width:${Math.round(done/n*100)}%"></span></div></div>
+ ${player}${gpsCard()}</div>`;
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-action="regen-go"]');if(!b)return;ev.stopImmediatePropagation();exCat='regen';go('discover');window.scrollTo({top:0})},true);
 try{render()}catch(err){console.warn(err)}
 })();

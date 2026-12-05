@@ -169,3 +169,20 @@ body.has-player{padding-bottom:calc(260px + env(safe-area-inset-bottom))}
 .ex-term{margin:6px 0;font-weight:600;color:#245b6b}.ex-term small{font-weight:400;color:var(--muted)}
 .ort-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}.ort-row{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.ort-main{display:flex;flex-direction:column;gap:3px;min-width:0}.ort-main strong{font-size:1.02rem;color:var(--deep)}.ort-desc{font-size:.9rem;color:var(--muted)}.ort-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}.ort-side small{color:var(--muted)}.read-sight{margin:14px 0 22px}.read-sight h3{margin:0 0 6px}
 .read-sight h3{display:flex;gap:8px;align-items:center}
+:root{--nachtrag:9}
+.ort-row{display:flex!important;flex-direction:row;align-items:flex-start;text-align:left!important}.ort-row .ort-main{flex:1}.ort-row strong{display:block}
+.ex-group{margin:22px 0 8px;font-size:1.05rem;color:var(--blue);text-transform:none}
+.ex-list{display:flex;flex-direction:column;gap:8px}
+.ex-row{background:#fff;border:1px solid var(--line);border-radius:14px}
+.ex-row>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px}.ex-row>summary::-webkit-details-marker{display:none}
+.ex-sum{display:flex;flex-direction:column;gap:2px;min-width:0}.ex-sum strong{color:var(--deep);font-size:1rem}.ex-sum small{color:var(--muted);font-size:.85rem}
+.ex-meta{flex:none;font-size:.82rem;font-weight:700;color:#8a5a14;text-align:right;max-width:42%}
+.ex-body{padding:0 14px 14px;border-top:1px solid var(--line)}.ex-body p{margin:10px 0}
+.home-q{margin:18px 0 10px}
+.weather-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.weather-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:0;border-radius:20px;padding:16px 14px;font:inherit;color:#fff;cursor:pointer;min-height:150px}
+.weather-btn.sun{background:linear-gradient(160deg,#e08a4f,#c9602f)}.weather-btn.rain{background:linear-gradient(160deg,#3d7fa6,#245b7a)}
+.weather-btn .w-ico{font-size:2rem}.weather-btn strong{font-size:1.15rem}.weather-btn small{font-size:.85rem;opacity:.95;line-height:1.25}
+.progress-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}.progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress-bar{height:8px;background:var(--aqua-pale);border-radius:99px;margin-top:10px;overflow:hidden}.progress-bar span{display:block;height:100%;background:#4e965e;border-radius:99px}
+.player-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}.player-text{display:flex;flex-direction:column;min-width:0}.player-text strong{color:var(--deep)}.player-text small{color:var(--muted)}
