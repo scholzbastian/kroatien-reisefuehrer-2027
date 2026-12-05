@@ -37,7 +37,7 @@ window.renderToursPage=function(){
 window.renderTour=function(id){
  const t=tourById(id)||TRAVEL.tours[0],fixed=t.stops.map(byId);
  return `<div class="page tour-detail"><div class="page-header"><div class="eyebrow">Tour ${t.id.slice(1)}</div><h1>${e(t.name)}</h1><p class="muted">${e(t.subtitle)}</p></div>
- <div class="detail-hero"><img src="assets/tour-${t.id}.jpg" alt="Illustration zur Tour"><div class="detail-hero-text"><span class="pill">${e(t.duration)}</span><h2>${e(t.id==='t4'?t.stops.length+' Orte zu Fuß':t.stops.map(i=>byId(i)?.name).join(' · '))}</h2></div></div>
+ <div class="detail-hero"><img src="assets/tour-${t.id}.jpg" alt="Illustration zur Tour"><div class="detail-hero-text"><span class="pill">${e(t.duration)}</span></div></div>
  <div class="time-box"><strong>${e(t.duration)}</strong><span>${e(t.breakdown)}</span></div>
  <div class="stats"><span class="stat">🚗 ${e(t.drive)}</span><span class="stat">${t.stops.length} ${t.stops.length===1?'Ziel':'Ziele'}</span></div>
  ${doneBox(t.id)}

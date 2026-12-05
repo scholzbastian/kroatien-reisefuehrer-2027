@@ -186,3 +186,6 @@ body.has-player{padding-bottom:calc(260px + env(safe-area-inset-bottom))}
 .progress-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0}.progress-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .progress-bar{height:8px;background:var(--aqua-pale);border-radius:99px;margin-top:10px;overflow:hidden}.progress-bar span{display:block;height:100%;background:#4e965e;border-radius:99px}
 .player-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}.player-text{display:flex;flex-direction:column;min-width:0}.player-text strong{color:var(--deep)}.player-text small{color:var(--muted)}
+
+@media (prefers-color-scheme:dark){.tour-offline,.tour-offline p,.tour-offline .off-count{color:#e8f3f3!important}.tour-offline .eyebrow{color:#7fd6d0}.tour-offline .btn.soft{color:#103e4c}}
+.detail-hero{min-height:0}.detail-hero img{height:190px}
