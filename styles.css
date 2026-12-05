@@ -148,3 +148,12 @@ body.has-player{padding-bottom:calc(260px + env(safe-area-inset-bottom))}
 .big-btn.coral{background:#c8553d;color:#fff;border-color:#c8553d}
 .park-box{border:1px solid #cfe0e0;border-radius:18px;padding:14px;margin:6px 0 14px;background:#f7fbfb}
 @media (prefers-color-scheme:dark){.big-btn{background:#1d2b2d;color:#e8f3f3;border-color:#33484a}.park-box,.tour-offline{background:#182426;border-color:#33484a}}
+
+.tour-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:660px){.tour-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag-t{display:inline-block;padding:2px 9px;border-radius:99px;color:#fff;font-weight:800;font-size:.72rem;margin-right:4px}
+.tag-t1{background:#ce7055}.tag-t2{background:#238a89}.tag-t3{background:#2778a8}.tag-t4{background:#7a5aa6}
+.gps-card{margin:16px 0}.gps-card .switch-row{display:flex;gap:10px;align-items:center;padding:10px 0;font-weight:700;min-height:44px}.gps-card input{width:22px;height:22px}
+.hist-card .compact-destination{margin:6px 0}
+
+.fotos{display:grid;gap:10px;margin:12px 0}.fotos figure{margin:0}.fotos img{width:100%;border-radius:14px;display:block;cursor:zoom-in}.fotos figcaption{font-size:.84rem;color:var(--muted);margin-top:4px}
+.fotos img.gross{position:fixed;inset:0;z-index:9999;width:100vw;height:100vh;object-fit:contain;background:#000e;border-radius:0;cursor:zoom-out}

@@ -13,7 +13,7 @@ const TRAVEL = {
     { id:'t2', name:'Burgen der Frankopanen', subtitle:'Bribir, Drivenik und das mächtige Grad Grobnik', date:'2027-08-11', color:'#238a89', duration:'6–8 Std. mit Pausen', drive:'Grad Grobnik ggf. mehr als 60 Min. ab Novi; Verkehr prüfen', stops:['bribir','drivenik','grobnik'], optional:['grizane'], schedule:[['09:00–09:55','Bribir: Turan, Altstadt und Vinodoler Rechtsgeschichte'],['10:30–11:50','Drivenik: Burghof, Türme, Gelände und Blick ins Tal'],['12:00–13:00','Mittagessen und Ruhepause auf der Strecke'],['13:45–15:30','Grad Grobnik: Burg, Frankopanen, Zrinski und Dorfplatz'],['optional','Grižane-Belgrad, nur wenn Rückfahrt und Tagesform passen']]},
     { id:'t3', name:'Haludovo: Glanz & Verfall', subtitle:'Ein Hotel zwischen Utopie, Casino und Ruine', date:'2027-08-13', color:'#2778a8', duration:'Halber Tag; mit Puffer', drive:'Krk-Brücke: ca. 45–70+ Min., Stau kann stark verlängern', stops:['haludovo'], optional:[], schedule:[['09:00','Abfahrt; Stau an der Krk-Brücke prüfen'],['10:00–11:30','Nur von öffentlichen, sicheren Bereichen an Strand und Promenade betrachten'],['11:30–12:30','Kaffeepause mit Blick aufs Meer, dann Rückfahrt'],['Hinweis','Keine Ruine betreten; Zustand und Zugangsregeln vor Ort beachten']]}
 ,
-    { id:'t4', name:'Novi Vinodolski damals und heute', subtitle:'Von den Anfängen über die Achtziger und den Krieg bis in die Gegenwart', date:'2027-08-10', color:'#7a5aa6', duration:'ca. 3–4 Std. zu Fuß mit Pausen', drive:'Kein Auto nötig; Parkplatz in Zentrumsnähe vorab prüfen', stops:["noviankunft", "novikastel", "novikirche", "novialtstadt", "novihafen", "noviinsel", "novilisanj", "novistrand", "novipost", "novi80er", "novikrieg", "noviheute"], optional:[], schedule:[['09:30','Start im Zentrum: Überblick und Kaštel'],['10:15–11:15','Kirchen, Altstadt und Mažuranić-Haus'],['11:15–12:30','Hafen und Inselchen San Marino; Bootsfahrt nur nach vorheriger Prüfung'],['12:30–14:00','Mittagspause am Strand'],['14:00–16:00','Lišanj, Strand, Post, die Achtziger, der Krieg und heute'],['Hinweis','Zeiten sind Vorschläge. Öffnungszeiten von Museum, Kirchen und Booten vor Ort prüfen.']]}
+    { id:'t4', name:'Novi Vinodolski damals und heute', subtitle:'Von den Anfängen über die Achtziger und den Krieg bis in die Gegenwart', date:'2027-08-10', color:'#7a5aa6', duration:'ca. 3–4 Std. zu Fuß mit Pausen', drive:'Kein Auto nötig; Parkplatz in Zentrumsnähe vorab prüfen', stops:["novistadt", "novihafen", "novilisanj"], optional:[], schedule:[['09:30','Start im Zentrum: Überblick und Kaštel'],['10:15–11:15','Kirchen, Altstadt und Mažuranić-Haus'],['11:15–12:30','Hafen und Inselchen San Marino; Bootsfahrt nur nach vorheriger Prüfung'],['12:30–14:00','Mittagspause am Strand'],['14:00–16:00','Lišanj, Strand, Post, die Achtziger, der Krieg und heute'],['Hinweis','Zeiten sind Vorschläge. Öffnungszeiten von Museum, Kirchen und Booten vor Ort prüfen.']]}
   ]
 };
 const SOURCES = [
@@ -185,10 +185,10 @@ const PLACES = [
  "tour": "t1",
  "required": false,
  "min": 20,
- "lat": 44.98,
- "lon": 14.99,
- "coordsNote": "Ungefähre Koordinate der Passhöhe Vratnik (ca. 44,98 N / 14,99 E nach Passverzeichnis); genaue Lage des Gebäudes vor Ort per Navigation prüfen",
- "nav": "Vratnik, Senj, Croatia",
+ "lat": 44.97803,
+ "lon": 14.98567,
+ "coordsNote": "GPS-Punkt vom Reiseplaner vor Ort an der Karte abgelesen (44°58′40,9″ N, 14°59′08,4″ E)",
+ "nav": "44.97803,14.98567",
  "image": "senj",
  "photos": [],
  "sources": [
@@ -207,14 +207,14 @@ const PLACES = [
    "name": "Die Motelruine von der Straße",
    "text": "Das Gebäude steht an der Passstraße oberhalb von Senj. Es ist als Ruine oder leerstehender Bau ein Fotomotiv, aber kein Ort zum Betreten.",
    "look": "Nur von der Straße oder einer ausdrücklich erlaubten Haltebucht anschauen. Nicht hineingehen, keine Treppen, Keller oder Dächer. Verkehr beachten.",
-   "nav": "Vratnik, Senj, Croatia",
+   "nav": "44.97803,14.98567",
    "audioText": "Sie sind am Motel Vratnik. Sehen Sie es sich bitte nur von der Straße oder von einer sicheren Haltebucht aus an. Ein leerstehendes Gebäude verändert sich: Fenster fehlen, Böden können durchgerostet sein, Treppen und Keller sind oft nicht mehr tragfähig. Schauen Sie sich an, wie das Haus an der Passstraße liegt. Es war ein Gebäude für Durchreisende, die auf dem Weg zwischen Küste und Hinterland eine Pause einlegten. Wenn Sie fotografieren, achten Sie auf den Verkehr. Gehen Sie nicht über Absperrungen und nicht auf das Grundstück, wenn es umzäunt ist. Wenn Sie heute eine Baustelle, ein Gerüst oder ein ganz anderes Gebäude sehen, dann hat sich seit den Zeitungsberichten von 2020 etwas verändert. Das ist in Ordnung. Dieser Führer beschreibt nur, was zuverlässig belegt ist."
   },
   {
    "name": "Passhöhe und Rückblick",
    "text": "Die Passhöhe ist ein windiger Übergang zwischen Küste und Lika. Der Stopp lohnt vor allem wegen der Landschaft und der Lage des Motels.",
    "look": "An einer sicheren, erlaubten Stelle kurz halten und den Blick über das Gebirge richten. Wetter und Wind prüfen.",
-   "nav": "Vratnik, Senj, Croatia",
+   "nav": "44.97803,14.98567",
    "audioText": "Bleiben Sie noch einen Moment an einer sicheren Stelle stehen und achten Sie auf den Wind. Der Vratnik ist ein Pass über den Kamm des Gebirges, und die Bora kann hier sehr heftig sein. Schon das erklärt, warum ein Gasthaus an dieser Stelle zugleich eine gute Lage und eine harte Umgebung hatte. Auf der einen Seite führt die Straße hinunter nach Senj, auf der anderen ins Hinterland. Für Reisende war dies jahrhundertelang der Weg zwischen Meer und Binnenland, und wer hier eine Unterkunft betrieb, lebte vom Verkehr auf dieser Linie. Wenn der Verkehr nachließ oder die Eigentümer wechselten, blieb das Haus zurück. Nehmen Sie das als Bild mit: Orte an Pässen leben von Durchgang. Nach diesem kurzen Halt geht es weiter, am besten gleich zum nächsten Stopp, dem Verteidigungsort Utvrda Vratnik."
   }
  ],
@@ -243,10 +243,10 @@ const PLACES = [
  "tour": "t1",
  "required": false,
  "min": 30,
- "lat": 44.98,
- "lon": 14.99,
- "coordsNote": "Ungefähre Koordinate der Passhöhe Vratnik; die einzelnen Bunkerreste sind in den genutzten Quellen nicht mit genauen Koordinaten belegt, deshalb keine Zielführung ins Gelände",
- "nav": "Vratnik, Senj, Croatia",
+ "lat": 44.97864,
+ "lon": 14.98547,
+ "coordsNote": "GPS-Punkt Bunker und Parkplatz, vom Reiseplaner an der Karte abgelesen (44°58′43,1″ N, 14°59′07,7″ E)",
+ "nav": "44.97864,14.98547",
  "image": "senj",
  "photos": [],
  "sources": [
@@ -267,14 +267,14 @@ const PLACES = [
    "name": "Bunkerreste an der Passhöhe (nur von außen)",
    "text": "Im Umfeld der Passhöhe liegen Reste von Bunkern und Stellungen. Sie sind nicht als gepflegter Besucherort eingerichtet; die Lage einzelner Reste ist in den genutzten Quellen nicht genau belegt.",
    "look": "Nur sehen, was von der Straße oder einer erlaubten Haltebucht sichtbar ist. Keine Bunker betreten, nicht ins Gelände abseits der Wege gehen.",
-   "nav": "Vratnik, Senj, Croatia",
+   "nav": "44.97864,14.98547",
    "audioText": "Hier an der Passhöhe haben mehrere Zeiten ihre Spuren hinterlassen. Nach dem Historiker, der im Senjer Jahrbuch über den Vratnik schreibt, bauten italienische Truppen ab April 1941 Bunker und Drahtsperren an den Pass. Später wechselte die Kontrolle mehrfach. Die Betonreste, die Sie sehen können, sind nicht eingerichtet wie ein Museum. Es gibt keine geprüften Wege und keine Absicherung. Deshalb gilt hier eine klare Regel: Bleiben Sie auf der Straße, betreten Sie keine Bunker und gehen Sie nicht abseits der Wege. Bunker können einstürzen, Schächte sind verdeckt, und in Gegenden mit Kriegsgeschichte kann es Altlasten geben. Sehen Sie sich an, wie die Anlagen auf die Straße ausgerichtet sind. Wer den Pass kontrollierte, kontrollierte den Zugang von und nach Senj. Mehr müssen Sie nicht entdecken. Der Ort erklärt sich über die Lage."
   },
   {
    "name": "Gedenken und Blick Richtung Senj",
    "text": "Die Schlacht von 1945 und frühere Kämpfe machen den Pass zu einem Ort des Gedenkens. Ein respektvoller Halt reicht.",
    "look": "Kurz stehen bleiben, den Verlauf der Straße Richtung Senj ansehen und weiterfahren. Keine Grabstellen oder Gedenkorte betreten, ohne dass klar ist, dass es erlaubt ist.",
-   "nav": "Vratnik, Senj, Croatia",
+   "nav": "44.97864,14.98547",
    "audioText": "Ein letzter Gedanke an diesem Ort. Der Vratnik ist auch ein Ort, an dem Menschen gestorben sind. Nach dem Aufsatz im Senjer Jahrbuch sollen Gefallene unter dem westlichen Bunker bestattet worden sein; die Stelle wurde 1992 asphaltiert. Das sagt etwas darüber, wie sehr sich die Landschaft über die Jahrzehnte verändert hat. Am neunten April 1945 kam es hier zu einem Kampf. Nach der Darstellung einer Quelle war der Pass gegen elf Uhr genommen, und am Abend wurde Senj erreicht. In den Neunzigerjahren wird der Pass erneut als Einsatzraum genannt. Sie müssen nichts davon bewerten. Es genügt, den Ort mit Respekt zu betrachten und zu wissen, warum er wichtig war. Fahren Sie jetzt vorsichtig weiter, und denken Sie an den Rückweg über die kurvige Passstraße."
   }
  ],
@@ -297,27 +297,40 @@ const PLACES = [
  ]
 },
 {
- "id": "noviankunft",
- "name": "1 · Ankommen: Lage und Anfänge",
- "label": "Station 1 · Überblick",
+ "id": "novistadt",
+ "name": "Altstadt Novi: Kaštel, Kirchen und Mažuranić",
+ "label": "Ort 1 · Altstadt",
  "tour": "t4",
  "required": true,
- "min": 15,
- "lat": 45.1285,
- "lon": 14.888,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Novi Vinodolski centar, Croatia",
- "image": "senj",
+ "min": 110,
+ "lat": 45.12853,
+ "lon": 14.78911,
+ "coordsNote": "GPS aus Karten- und Ortsangaben (Burgenwelt, komoot, Hoteladresse); Insel, Post und Mažuranić-Park sind nur per Namen navigierbar",
+ "nav": "Kaštel Frankopan, Novi Vinodolski, Croatia",
+ "image": "novistadt",
  "photos": [],
  "sources": [
   "n1",
-  "n2"
+  "n2",
+  "n3",
+  "n7",
+  "n13",
+  "n4"
  ],
- "intro": "Novi Vinodolski liegt an der Küste des Vinodol zwischen Crikvenica und Senj. Die Tour führt Sie in zwölf Stationen durch rund 2000 Jahre Stadtgeschichte, mit Schwerpunkt auf den achtziger Jahren, dem Krieg und der Zeit danach.",
+ "intro": "Novi Vinodolski liegt an der Küste des Vinodol zwischen Crikvenica und Senj. Die Tour führt Sie in drei Orten und zwölf Haltepunkten durch rund 2000 Jahre Stadtgeschichte, mit Schwerpunkt auf den achtziger Jahren, dem Krieg und der Zeit danach.",
  "history": [
   "Nach den Angaben der Stadt gibt es steinzeitliche und bronzezeitliche Funde in der Höhle Vlaška peć bei Kozica. Später errichteten Liburner und Japoden einen Wehrbau auf dem Hügel Veli Osap.",
   "In römischer Zeit entstand die Festung Lopar bei den Quellen in der Bucht von Lišanj, gegenüber dem Inselchen Školjić. Reste davon liegen im heutigen Park Ivan Mažuranić.",
-  "Im frühen dreizehnten Jahrhundert zogen die Herren von Krk, später Frankopanen genannt, auf das Festland und bauten Burg und befestigte Stadt oberhalb der Mündung der Ričina."
+  "Im frühen dreizehnten Jahrhundert zogen die Herren von Krk, später Frankopanen genannt, auf das Festland und bauten Burg und befestigte Stadt oberhalb der Mündung der Ričina.",
+  "Die Burg stammt aus dem 13. Jahrhundert, aus der Zeit der Herren von Krk. Osmanische Truppen zerstörten und verbrannten die befestigte Stadt 1527 und 1530.",
+  "Am 29. August 1615 griffen Venezianer die Stadt an und zerstörten nach den Angaben der Stadt den Hauptturm. 1761 wurden zwei Drittel der Burg abgerissen, um Unterhalt zu sparen.",
+  "Das Stadttor Vela vrata und die anschließende Mauer verschwanden 1875, der Rundturm 1892. Die letzte große Renovierung fand 1922 und 1923 statt und gab der Burg ihre heutige Form.",
+  "Nach dem Tourismusverband wurde 1551 eine Votivkirche für die Heiligen Fabian und Sebastian errichtet; an der Westwand der heutigen Basilika steht die Jahreszahl 1520, vermutlich ein Umbau oder eine Erweiterung. Die Datierung ist uneinheitlich.",
+  "Bischof Kristofor Dubrovčanin, genannt Petančić, starb 1499 und ist hier begraben. Der Bischofssitz von Modruš und Krbava war von 1493 bis 1969 in Novi.",
+  "Der freistehende Glockenturm wurde zwischen 1909 und 1911 gebaut und ist 36 Meter hoch. Die kleine Kirche Sv. Trojstvo ist gotisch und hat Fresken aus der ersten Hälfte des 15. Jahrhunderts.",
+  "Der Park Ivan Mažuranić entstand Anfang 1904 und enthält die Reste der antiken Festung Lopar.",
+  "Ivan Mažuranić (1814 bis 1890) wurde in Novi geboren, war Dichter und Jurist und von 1873 bis 1880 Ban von Kroatien, als erster Nichtadeliger in diesem Amt. Antun Mažuranić (1805 bis 1888) war Sprachforscher. Matija Mažuranić (1817 bis 1881) war Unternehmer und Bauherr und ab 1856 Bürgermeister von Novi.",
+  "Das große Mažuranić-Haus in der Antun-Mažuranić-Straße vollendete Matija 1864. Es diente ab 1921 als Schule, ab 1945 als Schülerwohnheim und später als Kinderheim bis zur Auflösung 2016. Heute finden im Hof Theateraufführungen und Freiluftkino statt."
  ],
  "sights": [
   {
@@ -326,130 +339,21 @@ const PLACES = [
    "look": "Die ganze Tour ist zu Fuß machbar. Nehmen Sie Wasser mit, tragen Sie feste Schuhe, und planen Sie für die Insel zusätzliche Zeit ein.",
    "nav": "Novi Vinodolski centar, Croatia",
    "audioText": "Stellen Sie sich jetzt hin und drehen Sie sich einmal um die eigene Achse. Dort, wo Sie stehen, liegt der Kern einer Stadt, die über Jahrhunderte zwischen Gebirge und Meer ihren Platz suchte. Hinter der Altstadt steigt das Land an, vor Ihnen liegt die Bucht. Merken Sie sich diese Linie: oben die Burg, unten der Hafen, dazwischen die Altstadt. Daran lässt sich fast die ganze Geschichte ablesen. Die Burg stand für Macht und Recht, der Hafen für Fischfang, Handel und später Urlaub. Und im Osten, in der Bucht von Lišanj, folgen die Hotels, der Strand und das Inselchen, das heute wie ein Symbol der Stadt wirkt."
-  }
- ],
- "stories": [],
- "audio": [
-  [
-   "Die Stadt zwischen Gebirge und Meer",
-   "Novi Vinodolski liegt im Vinodol, einem schmalen Tal zwischen Gebirge und Adria. Die Straße an der Küste und das Hinterland haben die Stadt über Jahrhunderte geprägt. Funde in der Höhle Vlaška peć bei Kozica reichen nach den Angaben der Stadt bis in die Jungsteinzeit und Bronzezeit zurück. Später errichteten Liburner und Japoden einen Wehrbau auf dem Hügel Veli Osap. In römischer Zeit entstand die Festung Lopar bei den Quellen in der Bucht von Lišanj, gegenüber dem Inselchen Školjić. Ihre Reste liegen heute im Park Ivan Mažuranić. Nach dem Ende der Römer ließen sich dort Slawen und frühe Kroaten nieder, ohne dass die Quellen ein genaues Datum nennen. Im frühen dreizehnten Jahrhundert zogen die Herren von Krk, später Frankopanen genannt, von der Insel auf das Festland. Sie erhielten durch eine königliche Urkunde Modruš und das Vinodol. Oberhalb der Mündung der Ričina bauten sie eine Burg und befestigten die Stadt. Mit diesem Schritt beginnt die Geschichte, die Sie auf dieser Tour Station für Station durchwandern, von der Burg über die Kirchen bis zum Strand."
-  ]
- ]
-},
-{
- "id": "novikastel",
- "name": "2 · Kaštel und das Vinodoler Gesetzbuch",
- "label": "Station 2 · Mittelalter",
- "tour": "t4",
- "required": true,
- "min": 30,
- "lat": 45.1283,
- "lon": 14.8885,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Kaštel Frankopan, Novi Vinodolski, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n1",
-  "n2"
- ],
- "intro": "Der Kaštel ist das Herz der Altstadt. Hier wurde 1288 das Vinodoler Gesetzbuch aufgeschrieben, in kroatischer Sprache und glagolitischer Schrift.",
- "history": [
-  "Die Burg stammt aus dem 13. Jahrhundert, aus der Zeit der Herren von Krk. Osmanische Truppen zerstörten und verbrannten die befestigte Stadt 1527 und 1530.",
-  "Am 29. August 1615 griffen Venezianer die Stadt an und zerstörten nach den Angaben der Stadt den Hauptturm. 1761 wurden zwei Drittel der Burg abgerissen, um Unterhalt zu sparen.",
-  "Das Stadttor Vela vrata und die anschließende Mauer verschwanden 1875, der Rundturm 1892. Die letzte große Renovierung fand 1922 und 1923 statt und gab der Burg ihre heutige Form."
- ],
- "sights": [
+  },
   {
    "name": "Der Kaštel von außen und innen",
    "text": "Von der alten Burg sind vor allem der Turm Turnac und ein gotisches Zwillingsfenster aus dem 15. Jahrhundert an der Hoffassade erhalten. Heute sitzen im Gebäude Stadtmuseum mit Galerie, Lesehalle mit Bibliothek und die Stadtverwaltung.",
    "look": "Gehen Sie in den Hof, wenn er offen ist, und suchen Sie das gotische Fenster. Öffnungszeiten von Museum und Galerie vor Ort prüfen.",
    "nav": "Kaštel Frankopan, Novi Vinodolski, Croatia",
    "audioText": "Sie stehen vor dem Kaštel. Was Sie sehen, ist nicht mehr die mittelalterliche Burg, sondern das Ergebnis vieler Zerstörungen und Umbauten. Ursprünglich war sie größer. 1761 wurden zwei Drittel abgetragen, um Unterhalt zu sparen. Die heutige Form stammt aus den Jahren 1922 und 1923. Suchen Sie am Hof das gotische Zwillingsfenster aus dem fünfzehnten Jahrhundert. Es gehört zu den wenigen Bauteilen, die noch aus der Zeit der Frankopanen stammen, zusammen mit dem Turm Turnac. Überlegen Sie, was hier alles geschehen ist: Recht gesprochen, Angriffe abgewehrt, Burg geplündert. Und heute arbeiten dort Bürgermeister und Verwaltung, und es gibt ein Museum, eine Galerie und eine Bibliothek."
-  }
- ],
- "stories": [],
- "audio": [
-  [
-   "Das Vinodoler Gesetzbuch von 1288",
-   "Am sechsten Januar 1288 wurde im Kaštel von Novi das Vinodoler Gesetzbuch niedergeschrieben. Es regelt das Zusammenleben im Vinodol: Rechte und Pflichten der Bewohner, Abgaben, Strafen und das Verhältnis zu den Herren von Krk. Es gilt als ältestes Rechtsdenkmal in kroatischer Sprache und glagolitischer Schrift. Das ist für die Kroaten ein Stück Nationalgeschichte, aber auch für Außenstehende ein seltener Einblick in das Leben im Mittelalter. Der Text zeigt, wie Dörfer organisiert waren und wie Konflikte geregelt wurden. Der Kaštel war damit nicht nur Befestigung, sondern auch der Ort, an dem dieses Recht aufgeschrieben wurde. Im neunzehnten Jahrhundert gab der Sprachforscher Antun Mažuranić, ein gebürtiger Novljaner, eine kritische Ausgabe des Gesetzbuchs heraus. Mehr zu ihm hören Sie bei der vierten Station."
-  ],
-  [
-   "Der Kaštel im Wandel der Zeit",
-   "Der Kaštel hat viel erlebt. Osmanische Truppen zerstörten und verbrannten die befestigte Stadt 1527 und 1530. Am neunundzwanzigsten August 1615 griffen Venezianer Novi an. Nach den Angaben der Stadt zerstörten sie den Hauptturm und setzten die Stadt in Brand. Nach der Festnahme von Fran Krsto Frankapan im Jahr 1670 wurde die Burg geplündert. 1761 wurden zwei Drittel der Burg abgerissen, um Unterhalt zu sparen. 1875 verschwand das Stadttor Vela vrata mit der anschließenden Mauer, und 1892 wurde der Rundturm abgebrochen. Die letzte große Renovierung fand 1922 und 1923 statt. Sie gab dem Kaštel die Form, die Sie heute sehen. In den achtziger Jahren, nach der Stadtchronik um das Jahr 1988 zum siebenhundertjährigen Jubiläum des Gesetzbuchs, wurden Kaštel und Platz restauriert. Heute sitzen in der Burg ein Museum mit Galerie, die Lesehalle mit Bibliothek und die Stadtverwaltung."
-  ]
- ]
-},
-{
- "id": "novikirche",
- "name": "3 · Kirche und Glockenturm",
- "label": "Station 3 · Kirchen",
- "tour": "t4",
- "required": true,
- "min": 30,
- "lat": 45.1281,
- "lon": 14.8892,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Crkva sv. Filipa i Jakova, Novi Vinodolski, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n3",
-  "n7",
-  "n13"
- ],
- "intro": "Die Pfarrkirche Sv. Filip i Jakov war lange Bischofskirche. Nebenan steht die kleine gotische Kirche Sv. Trojstvo mit einer kleinen Sammlung seltener Handschriften.",
- "history": [
-  "Nach dem Tourismusverband wurde 1551 eine Votivkirche für die Heiligen Fabian und Sebastian errichtet; an der Westwand der heutigen Basilika steht die Jahreszahl 1520, vermutlich ein Umbau oder eine Erweiterung. Die Datierung ist uneinheitlich.",
-  "Bischof Kristofor Dubrovčanin, genannt Petančić, starb 1499 und ist hier begraben. Der Bischofssitz von Modruš und Krbava war von 1493 bis 1969 in Novi.",
-  "Der freistehende Glockenturm wurde zwischen 1909 und 1911 gebaut und ist 36 Meter hoch. Die kleine Kirche Sv. Trojstvo ist gotisch und hat Fresken aus der ersten Hälfte des 15. Jahrhunderts."
- ],
- "sights": [
+  },
   {
    "name": "Kirche, Turm und Dreifaltigkeitskirche",
    "text": "Der Glockenturm von 36 Metern ist das Wahrzeichen der Stadt. Im Inneren der Kirche liegt das Grab von Bischof Petančić und steht eine gotische Holzmadonna aus dem 15. Jahrhundert.",
    "look": "Respektieren Sie Gottesdienste und Kleiderordnung. Öffnungszeiten der Kirchen und der Sammlung vor Ort prüfen.",
    "nav": "Crkva sv. Filipa i Jakova, Novi Vinodolski, Croatia",
    "audioText": "Sie stehen vor der Pfarrkirche Sv. Filip i Jakov und ihrem Glockenturm. Der Turm ist sechsunddreißig Meter hoch und wurde zwischen 1909 und 1911 gebaut. Davor gab es nur einen Dachreiter. Im Inneren liegt das Grab des Bischofs Kristofor Dubrovčanin, den man Petančić nennt. Er starb 1499. Dazu gehört eine gotische Holzmadonna aus dem fünfzehnten Jahrhundert. Die Chorstühle stammen aus der zweiten Hälfte des siebzehnten Jahrhunderts, die Altäre aus dem neunzehnten Jahrhundert. Zur Datierung der Kirche gibt es unterschiedliche Angaben: eine Votivkirche für die Heiligen Fabian und Sebastian von 1551, dazu die Jahreszahl 1520 an der Westwand. Nehmen Sie das als Hinweis darauf, dass die Kirche mehrfach umgebaut wurde."
-  }
- ],
- "stories": [],
- "audio": [
-  [
-   "Die Bischofskirche von Novi",
-   "Dass diese Kirche heute so bedeutend wirkt, hat mit einer Flucht zu tun. 1493 kam der Bischof von Modruš und Krbava, Kristofor Dubrovčanin, den man Petančić nennt, auf der Flucht vor den Osmanen nach Novi. Der Bischofssitz blieb bis 1969 in der Stadt. Petančić starb 1499 und wurde in der Kirche beigesetzt. Die heutige Kirche ist eine dreischiffige Basilika. Zur Datierung gibt es unterschiedliche Angaben: eine Votivkirche für die Heiligen Fabian und Sebastian von 1551, dazu die Jahreszahl 1520 an der Westwand, die vermutlich einen Umbau markiert. Zur Ausstattung gehören eine gotische Holzmadonna aus dem fünfzehnten Jahrhundert, Chorstühle aus der zweiten Hälfte des siebzehnten Jahrhunderts und Altäre aus dem neunzehnten Jahrhundert. Der freistehende Glockenturm ist sechsunddreißig Meter hoch und wurde zwischen 1909 und 1911 errichtet, der ältere Dachreiter wurde dafür abgerissen."
-  ],
-  [
-   "Sv. Trojstvo und die alten Handschriften",
-   "Ganz in der Nähe steht die kleine Kirche der Heiligen Dreifaltigkeit, Sv. Trojstvo. Sie ist gotisch, hat ein einziges Schiff mit rechteckiger Apsis, ein spitzes Steingewölbe und Fresken aus der ersten Hälfte des fünfzehnten Jahrhunderts. In einer kleinen Sammlung werden unter anderem ein Brevier von 1459, ein Messbuch von 1474, ein zweites Brevier von 1494 und ein silbernes Reliquiar der Heiligen Ursula gezeigt. Das sind Zeugnisse der glagolitischen Buchkultur in dieser Gegend. Nach der Stadtchronik wurde die Kirche Mitte der achtziger Jahre renoviert. Wann Sie sie besichtigen können, prüfen Sie am besten vor Ort, denn kleine Kirchen und Sammlungen sind nicht immer geöffnet."
-  ]
- ]
-},
-{
- "id": "novialtstadt",
- "name": "4 · Altstadt, Park und Mažuranić-Haus",
- "label": "Station 4 · 19. Jahrhundert",
- "tour": "t4",
- "required": true,
- "min": 35,
- "lat": 45.1279,
- "lon": 14.8898,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Park Ivana Mažuranića, Novi Vinodolski, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n1",
-  "n2",
-  "n4"
- ],
- "intro": "Die Altstadt ist durch das 19. Jahrhundert geprägt: Schule, Lesehalle, Straßen und die berühmten Brüder Mažuranić. Der Park Ivan Mažuranić birgt zudem Reste der römischen Festung Lopar.",
- "history": [
-  "Der Park Ivan Mažuranić entstand Anfang 1904 und enthält die Reste der antiken Festung Lopar.",
-  "Ivan Mažuranić (1814 bis 1890) wurde in Novi geboren, war Dichter und Jurist und von 1873 bis 1880 Ban von Kroatien, als erster Nichtadeliger in diesem Amt. Antun Mažuranić (1805 bis 1888) war Sprachforscher. Matija Mažuranić (1817 bis 1881) war Unternehmer und Bauherr und ab 1856 Bürgermeister von Novi.",
-  "Das große Mažuranić-Haus in der Antun-Mažuranić-Straße vollendete Matija 1864. Es diente ab 1921 als Schule, ab 1945 als Schülerwohnheim und später als Kinderheim bis zur Auflösung 2016. Heute finden im Hof Theateraufführungen und Freiluftkino statt."
- ],
- "sights": [
+  },
   {
    "name": "Park Ivan Mažuranić und das Haus der Brüder",
    "text": "Im Park finden Sie Reste der römischen Festung Lopar. Das Haus der Brüder Mažuranić steht in der Antun-Mažuranić-Straße; sein Hof wird für Theater und Freiluftkino genutzt.",
@@ -460,6 +364,26 @@ const PLACES = [
  ],
  "stories": [],
  "audio": [
+  [
+   "Die Stadt zwischen Gebirge und Meer",
+   "Novi Vinodolski liegt im Vinodol, einem schmalen Tal zwischen Gebirge und Adria. Die Straße an der Küste und das Hinterland haben die Stadt über Jahrhunderte geprägt. Funde in der Höhle Vlaška peć bei Kozica reichen nach den Angaben der Stadt bis in die Jungsteinzeit und Bronzezeit zurück. Später errichteten Liburner und Japoden einen Wehrbau auf dem Hügel Veli Osap. In römischer Zeit entstand die Festung Lopar bei den Quellen in der Bucht von Lišanj, gegenüber dem Inselchen Školjić. Ihre Reste liegen heute im Park Ivan Mažuranić. Nach dem Ende der Römer ließen sich dort Slawen und frühe Kroaten nieder, ohne dass die Quellen ein genaues Datum nennen. Im frühen dreizehnten Jahrhundert zogen die Herren von Krk, später Frankopanen genannt, von der Insel auf das Festland. Sie erhielten durch eine königliche Urkunde Modruš und das Vinodol. Oberhalb der Mündung der Ričina bauten sie eine Burg und befestigten die Stadt. Mit diesem Schritt beginnt die Geschichte, die Sie auf dieser Tour Station für Station durchwandern, von der Burg über die Kirchen bis zum Strand."
+  ],
+  [
+   "Das Vinodoler Gesetzbuch von 1288",
+   "Am sechsten Januar 1288 wurde im Kaštel von Novi das Vinodoler Gesetzbuch niedergeschrieben. Es regelt das Zusammenleben im Vinodol: Rechte und Pflichten der Bewohner, Abgaben, Strafen und das Verhältnis zu den Herren von Krk. Es gilt als ältestes Rechtsdenkmal in kroatischer Sprache und glagolitischer Schrift. Das ist für die Kroaten ein Stück Nationalgeschichte, aber auch für Außenstehende ein seltener Einblick in das Leben im Mittelalter. Der Text zeigt, wie Dörfer organisiert waren und wie Konflikte geregelt wurden. Der Kaštel war damit nicht nur Befestigung, sondern auch der Ort, an dem dieses Recht aufgeschrieben wurde. Im neunzehnten Jahrhundert gab der Sprachforscher Antun Mažuranić, ein gebürtiger Novljaner, eine kritische Ausgabe des Gesetzbuchs heraus. Mehr zu ihm hören Sie bei der vierten Station."
+  ],
+  [
+   "Der Kaštel im Wandel der Zeit",
+   "Der Kaštel hat viel erlebt. Osmanische Truppen zerstörten und verbrannten die befestigte Stadt 1527 und 1530. Am neunundzwanzigsten August 1615 griffen Venezianer Novi an. Nach den Angaben der Stadt zerstörten sie den Hauptturm und setzten die Stadt in Brand. Nach der Festnahme von Fran Krsto Frankapan im Jahr 1670 wurde die Burg geplündert. 1761 wurden zwei Drittel der Burg abgerissen, um Unterhalt zu sparen. 1875 verschwand das Stadttor Vela vrata mit der anschließenden Mauer, und 1892 wurde der Rundturm abgebrochen. Die letzte große Renovierung fand 1922 und 1923 statt. Sie gab dem Kaštel die Form, die Sie heute sehen. In den achtziger Jahren, nach der Stadtchronik um das Jahr 1988 zum siebenhundertjährigen Jubiläum des Gesetzbuchs, wurden Kaštel und Platz restauriert. Heute sitzen in der Burg ein Museum mit Galerie, die Lesehalle mit Bibliothek und die Stadtverwaltung."
+  ],
+  [
+   "Die Bischofskirche von Novi",
+   "Dass diese Kirche heute so bedeutend wirkt, hat mit einer Flucht zu tun. 1493 kam der Bischof von Modruš und Krbava, Kristofor Dubrovčanin, den man Petančić nennt, auf der Flucht vor den Osmanen nach Novi. Der Bischofssitz blieb bis 1969 in der Stadt. Petančić starb 1499 und wurde in der Kirche beigesetzt. Die heutige Kirche ist eine dreischiffige Basilika. Zur Datierung gibt es unterschiedliche Angaben: eine Votivkirche für die Heiligen Fabian und Sebastian von 1551, dazu die Jahreszahl 1520 an der Westwand, die vermutlich einen Umbau markiert. Zur Ausstattung gehören eine gotische Holzmadonna aus dem fünfzehnten Jahrhundert, Chorstühle aus der zweiten Hälfte des siebzehnten Jahrhunderts und Altäre aus dem neunzehnten Jahrhundert. Der freistehende Glockenturm ist sechsunddreißig Meter hoch und wurde zwischen 1909 und 1911 errichtet, der ältere Dachreiter wurde dafür abgerissen."
+  ],
+  [
+   "Sv. Trojstvo und die alten Handschriften",
+   "Ganz in der Nähe steht die kleine Kirche der Heiligen Dreifaltigkeit, Sv. Trojstvo. Sie ist gotisch, hat ein einziges Schiff mit rechteckiger Apsis, ein spitzes Steingewölbe und Fresken aus der ersten Hälfte des fünfzehnten Jahrhunderts. In einer kleinen Sammlung werden unter anderem ein Brevier von 1459, ein Messbuch von 1474, ein zweites Brevier von 1494 und ein silbernes Reliquiar der Heiligen Ursula gezeigt. Das sind Zeugnisse der glagolitischen Buchkultur in dieser Gegend. Nach der Stadtchronik wurde die Kirche Mitte der achtziger Jahre renoviert. Wann Sie sie besichtigen können, prüfen Sie am besten vor Ort, denn kleine Kirchen und Sammlungen sind nicht immer geöffnet."
+  ],
   [
    "Die Brüder Mažuranić",
    "Novi Vinodolski hat im neunzehnten Jahrhundert Menschen hervorgebracht, die weit über die Stadt hinaus wirkten. Antun Mažuranić wurde am dreizehnten Juni 1805 in Novi geboren. Er war Sprachforscher und Lexikograf, half bei der Gründung der Matica Ilirska und gab eine kritische Ausgabe des Vinodoler Gesetzbuchs heraus. Ivan Mažuranić, geboren 1814, war Dichter, Jurist und von 1873 bis 1880 Ban von Kroatien, als erster Nichtadeliger in diesem Amt. Sein Epos über den Tod von Smail-aga Čengić erschien 1846. Matija Mažuranić, geboren 1817, war Unternehmer, Bauherr und Reiseschriftsteller. Er war ab 1856 Bürgermeister von Novi und baute die Straße am Meer von Lukavica aus. Sein größtes Haus in der Stadt vollendete er 1864. Weitere Brüder waren Petar Luka und Josip. Nach den Angaben des Tourismusverbands steht das Geburtshaus der Brüder in der Antun-Mažuranić-Straße."
@@ -472,27 +396,33 @@ const PLACES = [
 },
 {
  "id": "novihafen",
- "name": "5 · Hafen und Mole Vela riva",
- "label": "Station 5 · Hafen",
+ "name": "Hafen und Inselchen San Marino",
+ "label": "Ort 2 · Hafen und Insel",
  "tour": "t4",
  "required": true,
- "min": 25,
- "lat": 45.1272,
- "lon": 14.8878,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Vela riva, Novi Vinodolski, Croatia",
- "image": "senj",
+ "min": 70,
+ "lat": 45.127756,
+ "lon": 14.787406,
+ "coordsNote": "GPS aus Karten- und Ortsangaben (Burgenwelt, komoot, Hoteladresse); Insel, Post und Mažuranić-Park sind nur per Namen navigierbar",
+ "nav": "Hafen Novi Vinodolski, Croatia",
+ "image": "novihafen",
  "photos": [],
  "sources": [
   "n1",
   "n3",
-  "n9"
+  "n9",
+  "n5",
+  "n6",
+  "n7"
  ],
- "intro": "Der Hafen war Arbeitsplatz, Anlegestelle und später Badebucht. Hier begann auch der Tourismus mit dem ersten Badehaus auf Pfählen.",
+ "intro": "Der Hafen war Arbeitsplatz, Anlegestelle und später Badebucht. Hier begann auch der Tourismus mit dem ersten Badehaus auf Pfählen. Das Inselchen liegt rund 200 Meter vor der Küste und trägt eine kleine Steinkirche. Offizielle Quellen nennen es San Marino oder Sveti Marin, das Inselchen heißt in der Stadtchronik zudem Školjić.",
  "history": [
   "1863 begann der Bau der Mole Vela riva. 1878 baute die Familie Mrzljak ein hölzernes Badehaus auf Pfählen im Hafen. 1886 baute die Gemeinde ein öffentliches Badehaus im Hafen, 1889 wurde es in die Bucht von Lišanj versetzt.",
   "Das Pauliner-Kloster oberhalb der Stadt hatte laut Tourismusverband einen eigenen Hafen, den Fratarski porat.",
-  "Nach einem Bericht im Novi list von 2018 wurden in den Jahren davor zwei Yachthäfen eröffnet: Novi mit fünf Ankern und Mitan."
+  "Nach einem Bericht im Novi list von 2018 wurden in den Jahren davor zwei Yachthäfen eröffnet: Novi mit fünf Ankern und Mitan.",
+  "Die Insel liegt nach dem Tourismusverband 205 Meter vor der östlichen Küste. Die Kirche des heiligen Marin stammt in ihrer heutigen Form aus dem 17. oder 18. Jahrhundert und steht auf älteren Fundamenten. Der Ursprung gilt als gotisch.",
+  "Eine Marmorstele aus dem 3. oder 4. Jahrhundert mit der Inschrift zu Ehren der Kaiserin Helena fand sich in den Fundamenten. Sie liegt heute im Archäologischen Museum Zagreb.",
+  "Die Kirche wurde 1818 restauriert. Spätere Instandsetzungen sind in den genutzten Quellen nicht belegt."
  ],
  "sights": [
   {
@@ -501,43 +431,7 @@ const PLACES = [
    "look": "Beachten Sie Boots- und Fahrzeugverkehr. Gehen Sie nicht auf Anlagen, die abgesperrt sind.",
    "nav": "Vela riva, Novi Vinodolski, Croatia",
    "audioText": "Sie stehen am Hafen. Seit der Mole Vela riva, deren Bau 1863 begann, war dies das Tor zum Meer. Fischer, Handelsboote, später auch Badegäste und Ausflugsschiffe legten hier an. 1878 baute die Familie Mrzljak ein hölzernes Badehaus auf Pfählen im Hafenbecken. Nach den Angaben der Stadt war das der Anfang des Tourismus in Novi. Das Badehaus der Gemeinde von 1886 wurde 1889 in die Bucht von Lišanj versetzt, wo bald darauf auch die ersten Hotels entstanden. Wenn Sie nach Osten blicken, sehen Sie schon das Inselchen. Darüber sprechen wir an der nächsten Station."
-  }
- ],
- "stories": [],
- "audio": [
-  [
-   "Hafen, Badehaus und die ersten Gäste",
-   "Der Hafen von Novi war lange nur Arbeitsplatz. Fischer legten hier an, Boote brachten Waren, im Mittelalter gab es zudem den Pauliner-Hafen. Mit dem Bau der Mole Vela riva, die 1863 begonnen wurde, bekam die Stadt eine feste Anlegestelle. Dann kam eine neue Idee: 1878 baute die Familie Mrzljak ein hölzernes Badehaus auf Pfählen in den Hafen. Es war ein Ort zum Baden, noch ohne Hotelinfrastruktur, und gilt nach der Stadtgeschichte als Beginn des Tourismus in Novi. 1886 baute die Gemeinde ein öffentliches Badehaus, das 1889 in die Bucht von Lišanj versetzt wurde. Dort entstanden bald die ersten Hotels. Der Hafen blieb Arbeitsort, die Badegäste zogen weiter. Heute gibt es in Novi laut einem Bericht von 2018 zwei Yachthäfen, Novi mit fünf Ankern und Mitan."
-  ]
- ]
-},
-{
- "id": "noviinsel",
- "name": "6 · Das Inselchen San Marino",
- "label": "Station 6 · Insel",
- "tour": "t4",
- "required": true,
- "min": 45,
- "lat": 45.1262,
- "lon": 14.8925,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Otočić San Marino, Novi Vinodolski, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n3",
-  "n5",
-  "n6",
-  "n1",
-  "n7"
- ],
- "intro": "Das Inselchen liegt rund 200 Meter vor der Küste und trägt eine kleine Steinkirche. Offizielle Quellen nennen es San Marino oder Sveti Marin, das Inselchen heißt in der Stadtchronik zudem Školjić.",
- "history": [
-  "Die Insel liegt nach dem Tourismusverband 205 Meter vor der östlichen Küste. Die Kirche des heiligen Marin stammt in ihrer heutigen Form aus dem 17. oder 18. Jahrhundert und steht auf älteren Fundamenten. Der Ursprung gilt als gotisch.",
-  "Eine Marmorstele aus dem 3. oder 4. Jahrhundert mit der Inschrift zu Ehren der Kaiserin Helena fand sich in den Fundamenten. Sie liegt heute im Archäologischen Museum Zagreb.",
-  "Die Kirche wurde 1818 restauriert. Spätere Instandsetzungen sind in den genutzten Quellen nicht belegt."
- ],
- "sights": [
+  },
   {
    "name": "Kirche, Thunfischturm und Windrose",
    "text": "Auf dem Inselchen stehen die Steinkirche, ein früherer Ausguck für den Thunfischfang und acht Bänke, die nach den lokalen Winden benannt sind. Die Insel wird auch für Trauungen und Feiern mit bis zu 150 Gästen angeboten.",
@@ -548,6 +442,10 @@ const PLACES = [
  ],
  "stories": [],
  "audio": [
+  [
+   "Hafen, Badehaus und die ersten Gäste",
+   "Der Hafen von Novi war lange nur Arbeitsplatz. Fischer legten hier an, Boote brachten Waren, im Mittelalter gab es zudem den Pauliner-Hafen. Mit dem Bau der Mole Vela riva, die 1863 begonnen wurde, bekam die Stadt eine feste Anlegestelle. Dann kam eine neue Idee: 1878 baute die Familie Mrzljak ein hölzernes Badehaus auf Pfählen in den Hafen. Es war ein Ort zum Baden, noch ohne Hotelinfrastruktur, und gilt nach der Stadtgeschichte als Beginn des Tourismus in Novi. 1886 baute die Gemeinde ein öffentliches Badehaus, das 1889 in die Bucht von Lišanj versetzt wurde. Dort entstanden bald die ersten Hotels. Der Hafen blieb Arbeitsort, die Badegäste zogen weiter. Heute gibt es in Novi laut einem Bericht von 2018 zwei Yachthäfen, Novi mit fünf Ankern und Mitan."
+  ],
   [
    "Die Insel: Name, Kirche und Stele",
    "Der Name des Inselchens ist nicht einheitlich. Offiziell heißt es San Marino oder Sveti Marin. Das Inselchen wird in der Stadtchronik auch Školjić genannt. Eine Quelle erwähnt eine Legende, nach der es eigentlich Sveti Marina heißen müsse, weil sich dort einmal eine Frau unter Priestern versteckt habe. Der Tourismusverband nennt als Patron den heiligen Marin, in Klammern Marina. Die Kirche hat gotischen Ursprung. Die Verehrung des heiligen Marin verbreitete sich nach den Angaben des Tourismusverbands unter venezianischem Einfluss am Ende des dreizehnten und im vierzehnten Jahrhundert. Die heutige Kirche entstand im siebzehnten oder achtzehnten Jahrhundert auf älteren Fundamenten. In diesen Fundamenten fand man eine Marmorstele aus dem dritten oder vierten Jahrhundert mit einer Inschrift zu Ehren der Kaiserin Helena. Sie liegt heute im Archäologischen Museum Zagreb. Merken Sie sich diesen Namenswirrwarr: Er zeigt, wie viele Schichten dieses kleine Stück Fels hat."
@@ -564,28 +462,44 @@ const PLACES = [
 },
 {
  "id": "novilisanj",
- "name": "7 · Hotel Lišanj",
- "label": "Station 7 · Hotel am Strand",
+ "name": "Lišanj, Strand und die Jahre danach",
+ "label": "Ort 3 · Lišanj und Neuzeit",
  "tour": "t4",
  "required": true,
- "min": 40,
- "lat": 45.1268,
- "lon": 14.8915,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Hotel Lišanj, Novi Vinodolski, Croatia",
- "image": "senj",
+ "min": 195,
+ "lat": 45.12458,
+ "lon": 14.79389,
+ "coordsNote": "GPS aus Karten- und Ortsangaben (Burgenwelt, komoot, Hoteladresse); Insel, Post und Mažuranić-Park sind nur per Namen navigierbar",
+ "nav": "Hotel Lišanj, Lišanjska 1, Novi Vinodolski, Croatia",
+ "image": "novilisanj",
  "photos": [],
  "sources": [
   "n1",
   "n7",
   "n9",
-  "n12"
+  "n12",
+  "n8",
+  "n10",
+  "n11"
  ],
  "intro": "Das Hotel Lišanj ist das Gesicht des alten Tourismus in Novi. Es wurde 1894 eröffnet und in den achtziger Jahren stark ausgebaut.",
  "history": [
   "Nach den Angaben der Stadt öffnete das Hotel 1894 mit acht Zimmern und einem Gesellschaftsraum, gebaut von der Familie Potočnjak. Die Erweiterung folgte 1906.",
   "Nach dem Zweiten Weltkrieg diente das Haus zunächst als Erholungsheim, dann als Hotel der örtlichen Gastronomiefirma Lišanj. Die Dependance Horizont folgte 1964/65.",
-  "1983 wurde das Hotel erweitert, unter anderem mit Kongresssaal und Pools. 1991 bis 1996 lebten dort Flüchtlinge. 2018 öffnete es als Vier-Sterne-Hotel nach einer Renovierung."
+  "1983 wurde das Hotel erweitert, unter anderem mit Kongresssaal und Pools. 1991 bis 1996 lebten dort Flüchtlinge. 2018 öffnete es als Vier-Sterne-Hotel nach einer Renovierung.",
+  "Nach der Stadtchronik wurde 1949 eine hölzerne Badeanlage abgerissen und 1950 eine neue Badeanlage vor dem Hotel Lišanj gebaut. 1953 kam ein Sonnendeck von 700 Quadratmetern dazu.",
+  "1981 wurde ein neuer Strand angelegt, 1983 ein Meerwasserbecken von 25 mal 12,5 Metern. Der Sprungturm wurde 2017 abgerissen.",
+  "Nach der Chronik war die Post bis 1965 im Ferković-Haus untergebracht. 1965 entstanden eine neue Post und ein neuer Busbahnhof.",
+  "Das Touristische Gesellschaftsbüro wurde 1953 gegründet. Sein eigenes Bürogebäude entstand 1966/67. 1974 bekam Novi eine automatische Telefonzentrale.",
+  "Nach der Stadtchronik gab es 1974 eine automatische Telefonzentrale, 1981 einen neuen Strand und 1983 einen großen Ausbau des Hotels Lišanj. 1985 kam ein Westflügel dazu. Die Kirche Sv. Trojstvo wurde Mitte der achtziger Jahre renoviert.",
+  "Um 1988, zum siebenhundertjährigen Jubiläum des Vinodoler Gesetzbuchs, wurden Kaštel und Platz restauriert. Ab 1989 entstanden ein Wohn- und Geschäftskomplex, ein neuer Platz und eine überdachte Markthalle.",
+  "Das touristische Zentrum Zagori mit Autocamp entstand nach dem Tourismusverband zwischen 1960 und 1980.",
+  "Nach der Stadtchronik wurde im Juni 1991 verdunkelt. Die Spezialpolizei-Einheit Ajkule wurde in der Gegend ausgebildet, unter anderem in Povile und Zagori.",
+  "Von 1991 bis 1996 lebten Flüchtlinge im Hotel Lišanj und im Horizont, 1992 auch in Povile. Die Zahl der Flüchtlingsschüler sank von 76 im Schuljahr 1991/92 auf 11 im Schuljahr 1997/98.",
+  "Aus der Gemeinde fielen acht Zivilisten und sechs Verteidiger. Partnerstädte wie Verbania, Würzburg, San Diego und Mailand schickten Hilfe. Am 28. Dezember 1992 erhielt Novi wieder Stadtrecht.",
+  "1992 erhielt Novi wieder Stadtrecht. Von 1997 bis 2006 entstand das Novi Resort mit 1806 Betten. 2018 öffnete das Hotel Lišanj nach der Renovierung als Vier-Sterne-Hotel.",
+  "Nach dem Novi list kaufte der Investmentfonds ECM Partners das frühere Novi Resort und begann im Herbst 2024 mit dem Umbau. Im Dezember 2024 wurde ein Franchisevertrag mit Accor geschlossen, das Haus wurde als Mövenpick Hotel und Residences Kvarner Bay mit 198 Zimmern und 304 Residenzen wieder eröffnet.",
+  "Für den Zeitraum 1. Januar bis 13. Juli 2026 meldete der Novi list 56.162 Ankünfte und 224.281 Übernachtungen. Deutschland blieb der wichtigste Herkunftsmarkt."
  ],
  "sights": [
   {
@@ -594,6 +508,41 @@ const PLACES = [
    "look": "Betreten Sie nur den öffentlichen Bereich der Promenade. Hotelbereiche sind nur für Gäste.",
    "nav": "Hotel Lišanj, Novi Vinodolski, Croatia",
    "audioText": "Sie stehen vor dem Hotel Lišanj. Es wurde 1894 mit acht Zimmern und einem Gesellschaftsraum eröffnet, gebaut von der Familie Potočnjak. Seitdem wurde es vielfach erweitert. Betrachten Sie das Gebäude: Es ist gewachsen, Teil für Teil, und trägt Schichten aus mehreren Jahrzehnten. In den achtziger Jahren kamen Kongresssaal und Pools dazu. Nach dem Krieg wurde es 2018 nach einer Renovierung als Vier-Sterne-Hotel wiedereröffnet. Von hier aus sehen Sie das Inselchen, und vor dem Hotel liegt der Strand, den wir als Nächstes betrachten."
+  },
+  {
+   "name": "Strandabschnitt und Promenade",
+   "text": "Hier verlaufen Strand und Promenade zwischen Hotel und Inselbucht. Die Chronik nennt Meerwasserbecken, Sonnendeck und Sprungturm als frühere Elemente.",
+   "look": "Baden nur an dafür vorgesehenen Stellen; Strömung, Bootsverkehr und Steinufer beachten.",
+   "nav": "Plaža Novi Vinodolski, Croatia",
+   "audioText": "Sie stehen am Strand. Was Sie sehen, ist das Ergebnis mehrerer Umbauten. 1949 wurde eine Holzbadeanlage abgerissen, 1950 entstand eine neue Badeanlage vor dem Hotel, 1953 ein Sonnendeck mit siebenhundert Quadratmetern. 1981 wurde ein neuer Strand angelegt, 1983 ein Meerwasserbecken mit fünfundzwanzig mal zwölfeinhalb Metern. Es gab einen Sprungturm, der erst 2017 abgerissen wurde. So zeigen Strand und Promenade, wie sich der Urlaub veränderte: von hölzernen Badehäusern über Beton und Becken bis zum heutigen Strandabschnitt mit Blick auf die Insel."
+  },
+  {
+   "name": "Post und Touristenbüro",
+   "text": "Die genaue Lage heutiger Gebäude prüfen Sie vor Ort. Die Chronik nennt neue Gebäude von 1965 für Post und Busbahnhof und von 1966/67 für das Touristenbüro.",
+   "look": "Öffnungszeiten von Post und Touristenbüro vor Ort prüfen; das Touristenbüro kann bei Anfragen zur Stadtgeschichte helfen.",
+   "nav": "Pošta Novi Vinodolski, Croatia",
+   "audioText": "Sie sind im Bereich von Post und Touristenbüro. Beide hatten für Gäste und Einheimische eine besondere Bedeutung, denn hier lief die Verbindung nach draußen. Nach der Stadtchronik war die Post bis 1965 im Ferković-Haus. Dann entstand ein neues Gebäude, zusammen mit dem Busbahnhof. Das Touristenbüro war 1953 gegründet worden und bekam 1966 oder 1967 sein eigenes Haus. 1974 erhielt Novi eine automatische Telefonzentrale. Wo genau die Gebäude von damals stehen und was heute darin ist, sehen Sie vor Ort. Hier sage ich nichts, was ich nicht belegen kann."
+  },
+  {
+   "name": "Spurensuche in den Achtzigern",
+   "text": "Vieles aus den achtziger Jahren ist umgebaut. Achten Sie auf Platz, Markthalle und die Promenade in der Nähe von Hafen und Altstadt.",
+   "look": "Ein Alltagsbild der Achtziger lässt sich nicht aus Quellen vollständig rekonstruieren. Fragen Sie ältere Einheimische, wenn sich eine Gelegenheit ergibt.",
+   "nav": "Novi Vinodolski promenada, Croatia",
+   "audioText": "Wenn Sie in diesem Bereich stehen, sehen Sie mehrere Schichten der achtziger Jahre. 1981 gab es einen neuen Strand, 1983 den großen Hotelausbau, 1985 den Westflügel, und um 1988 wurden Burg und Platz restauriert. Ab 1989 baute man einen Wohn- und Geschäftskomplex, einen neuen Platz und eine überdachte Markthalle. Davor hatte man schon Zagori mit Autocamp gebaut. Wie das Leben der Urlauber aussah, wo sie aßen, welche Läden und Kioske es gab, das beschreibt die Stadtchronik kaum. Fragen Sie, wenn Sie Gelegenheit haben, ältere Einheimische. Aus ihren Erinnerungen entsteht oft ein Bild, das in keinem Archiv steht."
+  },
+  {
+   "name": "Ein Ort des Gedenkens",
+   "text": "Die Quellen nennen Opfer, Flüchtlinge und Hilfe aus Partnerstädten. Ein bestimmtes Denkmal ist in den genutzten Quellen nicht belegt.",
+   "look": "Nehmen Sie sich einen Moment Zeit. Fragen Sie im Touristenbüro, welche Orte des Gedenkens es heute gibt.",
+   "nav": "Novi Vinodolski centar, Croatia",
+   "audioText": "Sie stehen im Zentrum. Dies ist eine ernste Station. Nach der Stadtchronik gab es im Juni 1991 die ersten Verdunkelungen. Die Stadt wurde nach den genutzten Quellen nicht beschossen, aber sie war vom Krieg betroffen. Das Hotel Lišanj und der Horizont beherbergten von 1991 bis 1996 Flüchtlinge. Acht Zivilisten und sechs Verteidiger aus der Gemeinde fielen. Und Partnerstädte wie Verbania, Würzburg, San Diego und Mailand schickten Hilfe. Nehmen Sie sich einen Moment Zeit. Ich nenne hier bewusst keine Orte, die ich nicht belegen kann. Wenn Sie wissen wollen, wo heute Gedenkorte liegen, fragen Sie das Touristenbüro."
+  },
+  {
+   "name": "Promenade und Blick zurück",
+   "text": "Von der Promenade aus sehen Sie Hafen, Strand und Insel. Die großen Hotels liegen außerhalb der Altstadt.",
+   "look": "Planen Sie für Abendspaziergang und Gastronomie Zeit ein. Preise und Öffnungszeiten vor Ort prüfen.",
+   "nav": "Novi Vinodolski korzo, Croatia",
+   "audioText": "Sie sind am Ende der Tour. Von hier sehen Sie, wie Novi heute aussieht: Hafen, Strand, Insel, Hotels. 2018 öffnete das Hotel Lišanj nach seiner Renovierung als Vier-Sterne-Hotel. Das frühere Novi Resort, das von 1997 bis 2006 mit eintausendachthundertsechs Betten gebaut wurde, wurde vom Investmentfonds ECM Partners gekauft, ab Herbst 2024 umgebaut und als Mövenpick Hotel und Residences Kvarner Bay neu eröffnet. Nach einem Bericht von Juli 2026 gab es von Januar bis zum dreizehnten Juli sechsundfünfzigtausendeinhundertzweiundsechzig Ankünfte und zweihundertvierundzwanzigtausendzweihunderteinundachtzig Übernachtungen, wobei Deutschland der wichtigste Markt blieb. Nehmen Sie sich jetzt Zeit, den Blick auf die Bucht noch einmal zu genießen."
   }
  ],
  "stories": [],
@@ -609,122 +558,15 @@ const PLACES = [
   [
    "Krieg, Verkauf und Wiedereröffnung",
    "Im Krieg diente das Hotel einem ganz anderen Zweck. Von 1991 bis 1996 wohnten Flüchtlinge im Lišanj und im Horizont, wie die Stadtchronik berichtet. Die Hotels dienten in diesen Jahren also einem anderen Zweck. Nach dem Krieg wurde das Haus wieder Hotel. Die Chronik nennt für das Jahr 2016 einen Verkauf. 2018 öffnete es nach einer Renovierung als Vier-Sterne-Familienhotel, der Tourismusverband berichtet zudem über eine Fotoausstellung und einen Vortrag zur Geschichte des Hauses. Heute wird es als Familienhotel am Strand betrieben, mit Blick auf die Insel."
-  ]
- ]
-},
-{
- "id": "novistrand",
- "name": "8 · Strand und Meerwasserbecken",
- "label": "Station 8 · Strand",
- "tour": "t4",
- "required": true,
- "min": 25,
- "lat": 45.1264,
- "lon": 14.892,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Plaža Novi Vinodolski, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n7",
-  "n1"
- ],
- "intro": "Der Strand vor dem Hotel Lišanj wurde über Jahrzehnte umgebaut: von der Holzbadeanstalt über Betonplatten und Sonnendeck bis zum Meerwasserbecken.",
- "history": [
-  "Nach der Stadtchronik wurde 1949 eine hölzerne Badeanlage abgerissen und 1950 eine neue Badeanlage vor dem Hotel Lišanj gebaut. 1953 kam ein Sonnendeck von 700 Quadratmetern dazu.",
-  "1981 wurde ein neuer Strand angelegt, 1983 ein Meerwasserbecken von 25 mal 12,5 Metern. Der Sprungturm wurde 2017 abgerissen."
- ],
- "sights": [
-  {
-   "name": "Strandabschnitt und Promenade",
-   "text": "Hier verlaufen Strand und Promenade zwischen Hotel und Inselbucht. Die Chronik nennt Meerwasserbecken, Sonnendeck und Sprungturm als frühere Elemente.",
-   "look": "Baden nur an dafür vorgesehenen Stellen; Strömung, Bootsverkehr und Steinufer beachten.",
-   "nav": "Plaža Novi Vinodolski, Croatia",
-   "audioText": "Sie stehen am Strand. Was Sie sehen, ist das Ergebnis mehrerer Umbauten. 1949 wurde eine Holzbadeanlage abgerissen, 1950 entstand eine neue Badeanlage vor dem Hotel, 1953 ein Sonnendeck mit siebenhundert Quadratmetern. 1981 wurde ein neuer Strand angelegt, 1983 ein Meerwasserbecken mit fünfundzwanzig mal zwölfeinhalb Metern. Es gab einen Sprungturm, der erst 2017 abgerissen wurde. So zeigen Strand und Promenade, wie sich der Urlaub veränderte: von hölzernen Badehäusern über Beton und Becken bis zum heutigen Strandabschnitt mit Blick auf die Insel."
-  }
- ],
- "stories": [],
- "audio": [
+  ],
   [
    "Vom Holzsteg zum Becken",
    "Der Strand war nie bloß Naturstrand. Der Strand wurde über die Jahrzehnte immer wieder für Gäste umgebaut. Nach der Stadtchronik wurde 1949 eine hölzerne Badeanlage vor dem Hotel Lišanj abgerissen und 1950 durch eine neue ersetzt. 1953 kam ein Sonnendeck von siebenhundert Quadratmetern dazu. 1981 legte man einen neuen Strand an, und 1983, im selben Jahr wie der große Hotelausbau, wurde ein Meerwasserbecken von fünfundzwanzig mal zwölfeinhalb Metern gebaut. Auch ein Sprungturm gehörte dazu, der 2017 abgerissen wurde. Wie der Strand im Alltag der achtziger Jahre genau aussah, ist in den Quellen nicht im Einzelnen beschrieben."
-  ]
- ]
-},
-{
- "id": "novipost",
- "name": "9 · Post und Touristenbüro",
- "label": "Station 9 · Dienste und Verkehr",
- "tour": "t4",
- "required": true,
- "min": 20,
- "lat": 45.1275,
- "lon": 14.889,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Pošta Novi Vinodolski, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n7",
-  "n1"
- ],
- "intro": "Post, Telefon und Touristenbüro waren für Gäste und Einheimische wichtige Anlaufstellen. Hier erfahren Sie, was die Chronik zu ihrem Aufbau sagt.",
- "history": [
-  "Nach der Chronik war die Post bis 1965 im Ferković-Haus untergebracht. 1965 entstanden eine neue Post und ein neuer Busbahnhof.",
-  "Das Touristische Gesellschaftsbüro wurde 1953 gegründet. Sein eigenes Bürogebäude entstand 1966/67. 1974 bekam Novi eine automatische Telefonzentrale."
- ],
- "sights": [
-  {
-   "name": "Post und Touristenbüro",
-   "text": "Die genaue Lage heutiger Gebäude prüfen Sie vor Ort. Die Chronik nennt neue Gebäude von 1965 für Post und Busbahnhof und von 1966/67 für das Touristenbüro.",
-   "look": "Öffnungszeiten von Post und Touristenbüro vor Ort prüfen; das Touristenbüro kann bei Anfragen zur Stadtgeschichte helfen.",
-   "nav": "Pošta Novi Vinodolski, Croatia",
-   "audioText": "Sie sind im Bereich von Post und Touristenbüro. Beide hatten für Gäste und Einheimische eine besondere Bedeutung, denn hier lief die Verbindung nach draußen. Nach der Stadtchronik war die Post bis 1965 im Ferković-Haus. Dann entstand ein neues Gebäude, zusammen mit dem Busbahnhof. Das Touristenbüro war 1953 gegründet worden und bekam 1966 oder 1967 sein eigenes Haus. 1974 erhielt Novi eine automatische Telefonzentrale. Wo genau die Gebäude von damals stehen und was heute darin ist, sehen Sie vor Ort. Hier sage ich nichts, was ich nicht belegen kann."
-  }
- ],
- "stories": [],
- "audio": [
+  ],
   [
    "Wie Novi erreichbar wurde",
    "Für Gäste war Novi nicht nur ein schöner Ort, sondern auch einer, den man erreichen und von dem man Nachricht senden konnte. Nach der Stadtchronik war die Post bis 1965 im Ferković-Haus. 1965 entstanden eine neue Post und ein neuer Busbahnhof. Das Touristische Gesellschaftsbüro wurde 1953 gegründet und bekam sein eigenes Bürogebäude 1966 oder 1967. 1974 erhielt Novi eine automatische Telefonzentrale. Für die Küste insgesamt war das Jahr 1980 wichtig, als die Brücke zur Insel Krk eröffnet wurde. Wo genau Telefonzellen oder Schalter standen und wie sich der Alltag dort anfühlte, ist in den genutzten Quellen nicht beschrieben."
-  ]
- ]
-},
-{
- "id": "novi80er",
- "name": "10 · Novi in den achtziger Jahren",
- "label": "Station 10 · Die 80er",
- "tour": "t4",
- "required": true,
- "min": 40,
- "lat": 45.1271,
- "lon": 14.8905,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Novi Vinodolski promenada, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n1",
-  "n7",
-  "n8"
- ],
- "intro": "Die achtziger Jahre waren die große Ausbauzeit des Tourismus in Novi. Die Chronik nennt viele Baujahre, aber den Alltag dieser Jahre beschreibt sie kaum.",
- "history": [
-  "Nach der Stadtchronik gab es 1974 eine automatische Telefonzentrale, 1981 einen neuen Strand und 1983 einen großen Ausbau des Hotels Lišanj. 1985 kam ein Westflügel dazu. Die Kirche Sv. Trojstvo wurde Mitte der achtziger Jahre renoviert.",
-  "Um 1988, zum siebenhundertjährigen Jubiläum des Vinodoler Gesetzbuchs, wurden Kaštel und Platz restauriert. Ab 1989 entstanden ein Wohn- und Geschäftskomplex, ein neuer Platz und eine überdachte Markthalle.",
-  "Das touristische Zentrum Zagori mit Autocamp entstand nach dem Tourismusverband zwischen 1960 und 1980."
- ],
- "sights": [
-  {
-   "name": "Spurensuche in den Achtzigern",
-   "text": "Vieles aus den achtziger Jahren ist umgebaut. Achten Sie auf Platz, Markthalle und die Promenade in der Nähe von Hafen und Altstadt.",
-   "look": "Ein Alltagsbild der Achtziger lässt sich nicht aus Quellen vollständig rekonstruieren. Fragen Sie ältere Einheimische, wenn sich eine Gelegenheit ergibt.",
-   "nav": "Novi Vinodolski promenada, Croatia",
-   "audioText": "Wenn Sie in diesem Bereich stehen, sehen Sie mehrere Schichten der achtziger Jahre. 1981 gab es einen neuen Strand, 1983 den großen Hotelausbau, 1985 den Westflügel, und um 1988 wurden Burg und Platz restauriert. Ab 1989 baute man einen Wohn- und Geschäftskomplex, einen neuen Platz und eine überdachte Markthalle. Davor hatte man schon Zagori mit Autocamp gebaut. Wie das Leben der Urlauber aussah, wo sie aßen, welche Läden und Kioske es gab, das beschreibt die Stadtchronik kaum. Fragen Sie, wenn Sie Gelegenheit haben, ältere Einheimische. Aus ihren Erinnerungen entsteht oft ein Bild, das in keinem Archiv steht."
-  }
- ],
- "stories": [],
- "audio": [
+  ],
   [
    "Der Bauboom der Achtziger",
    "Die achtziger Jahre waren für Novi eine Zeit des Bauens. Die Stadtchronik nennt für 1974 die automatische Telefonzentrale. 1980 wurde die Brücke zur Insel Krk eröffnet, was den Verkehr an der gesamten Küste veränderte. 1981 legte man einen neuen Strand an, 1983 wurden das Hotel Lišanj ausgebaut und ein Meerwasserbecken gebaut, 1985 kam der Westflügel. Die Kirche Sv. Trojstvo wurde Mitte der achtziger Jahre renoviert. Um das Jahr 1988, zum siebenhundertjährigen Jubiläum des Vinodoler Gesetzbuchs, wurden Kaštel und Platz restauriert. Ab 1989 entstanden ein Wohn- und Geschäftskomplex, ein neuer Platz und eine überdachte Markthalle. Das touristische Zentrum Zagori mit Autocamp, das zwischen 1960 und 1980 gebaut wurde, war schon vorher entstanden. Vor dem Krieg beschäftigte allein das Hotel Lišanj nach der Chronik rund 280 Festangestellte und in der Saison bis zu 500 weitere Kräfte."
@@ -732,43 +574,7 @@ const PLACES = [
   [
    "Was die Quellen nicht sagen",
    "Zu den achtziger Jahren in Novi gibt es viele Daten zu Bauten, aber wenig zum Alltag. Welche Läden, Kioske, Eisdielen und privaten Pensionen es gab, wie voll der Strand war und was die Gäste abends taten, lässt sich aus den Quellen, die ich für diese Tour auswerten konnte, nicht belegen. Private Zimmervermietung war in dieser Zeit allgemein verbreitet, ist aber selten in Quellen festgehalten. Das heißt: Vieles aus dieser Zeit lebt nur in Erinnerungen und Fotografien. Wenn Sie Gelegenheit haben, fragen Sie ältere Einheimische, schauen Sie sich alte Postkarten an oder besuchen Sie das Stadtmuseum im Kaštel. Dort lässt sich vielleicht mehr finden, als ich online belegen konnte. Und eine Anfrage beim Touristenbüro kann sich lohnen."
-  ]
- ]
-},
-{
- "id": "novikrieg",
- "name": "11 · Der Krieg 1991 bis 1995",
- "label": "Station 11 · Krieg",
- "tour": "t4",
- "required": true,
- "min": 35,
- "lat": 45.1277,
- "lon": 14.8883,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Novi Vinodolski centar, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n7",
-  "n8"
- ],
- "intro": "Novi Vinodolski wurde im Heimatkrieg nach den genutzten Quellen nicht zum Kampfgebiet. Die Stadt nahm viele Flüchtlinge auf, und Menschen aus der Gemeinde fielen.",
- "history": [
-  "Nach der Stadtchronik wurde im Juni 1991 verdunkelt. Die Spezialpolizei-Einheit Ajkule wurde in der Gegend ausgebildet, unter anderem in Povile und Zagori.",
-  "Von 1991 bis 1996 lebten Flüchtlinge im Hotel Lišanj und im Horizont, 1992 auch in Povile. Die Zahl der Flüchtlingsschüler sank von 76 im Schuljahr 1991/92 auf 11 im Schuljahr 1997/98.",
-  "Aus der Gemeinde fielen acht Zivilisten und sechs Verteidiger. Partnerstädte wie Verbania, Würzburg, San Diego und Mailand schickten Hilfe. Am 28. Dezember 1992 erhielt Novi wieder Stadtrecht."
- ],
- "sights": [
-  {
-   "name": "Ein Ort des Gedenkens",
-   "text": "Die Quellen nennen Opfer, Flüchtlinge und Hilfe aus Partnerstädten. Ein bestimmtes Denkmal ist in den genutzten Quellen nicht belegt.",
-   "look": "Nehmen Sie sich einen Moment Zeit. Fragen Sie im Touristenbüro, welche Orte des Gedenkens es heute gibt.",
-   "nav": "Novi Vinodolski centar, Croatia",
-   "audioText": "Sie stehen im Zentrum. Dies ist eine ernste Station. Nach der Stadtchronik gab es im Juni 1991 die ersten Verdunkelungen. Die Stadt wurde nach den genutzten Quellen nicht beschossen, aber sie war vom Krieg betroffen. Das Hotel Lišanj und der Horizont beherbergten von 1991 bis 1996 Flüchtlinge. Acht Zivilisten und sechs Verteidiger aus der Gemeinde fielen. Und Partnerstädte wie Verbania, Würzburg, San Diego und Mailand schickten Hilfe. Nehmen Sie sich einen Moment Zeit. Ich nenne hier bewusst keine Orte, die ich nicht belegen kann. Wenn Sie wissen wollen, wo heute Gedenkorte liegen, fragen Sie das Touristenbüro."
-  }
- ],
- "stories": [],
- "audio": [
+  ],
   [
    "Die ersten Kriegsjahre in Novi",
    "Der Krieg erreichte Novi nach den genutzten Quellen vor allem indirekt. Die Stadtchronik berichtet von einer Verdunkelung im Juni 1991. Die Spezialpolizei-Einheit Ajkule wurde in dieser Gegend ausgebildet, unter anderem in Povile und in Zagori, und war später in der Umgebung im Einsatz. Zu ihren Einsatzorten wird der Vratnik gezählt, den Sie in der Senj-Tour kennenlernen. Ich habe keine Quelle gefunden, die einen Beschuss der Stadt selbst belegt. Aber die Folgen waren zu spüren: Die Hotels wurden anders genutzt."
@@ -780,45 +586,7 @@ const PLACES = [
   [
    "Verluste, Hilfe und die Zeit danach",
    "Die Gemeinde Novi verlor im Krieg Menschen: Nach der Stadtchronik fielen acht Zivilisten und sechs Verteidiger. Zugleich kam Hilfe aus Partnerstädten, darunter Verbania, Würzburg, San Diego und Mailand. Am achtundzwanzigsten Dezember 1992 erhielt Novi nach einer Entscheidung des Parlaments wieder den Status einer eigenen Stadt. Den Tourismus aufzubauen dauerte länger. Das Hotel Lišanj blieb bis 1996 belegt. Wenn Sie hier stehen, denken Sie an diese Menschen. Dies ist kein Ort für schnelle Fotos, sondern für einen Moment der Ruhe."
-  ]
- ]
-},
-{
- "id": "noviheute",
- "name": "12 · Novi heute",
- "label": "Station 12 · Gegenwart",
- "tour": "t4",
- "required": true,
- "min": 35,
- "lat": 45.1273,
- "lon": 14.8895,
- "coordsNote": "Ungefähre Position, nicht vor Ort geprüft; bei Zweifel nach Namen navigieren und Straßenschilder beachten",
- "nav": "Novi Vinodolski korzo, Croatia",
- "image": "senj",
- "photos": [],
- "sources": [
-  "n1",
-  "n9",
-  "n10",
-  "n11"
- ],
- "intro": "Heute ist Novi ein Urlaubsort mit Hotels, Yachthäfen und neuen Plänen. Die Tour endet mit einem Blick auf Zahlen, Neubauten und offene Fragen.",
- "history": [
-  "1992 erhielt Novi wieder Stadtrecht. Von 1997 bis 2006 entstand das Novi Resort mit 1806 Betten. 2018 öffnete das Hotel Lišanj nach der Renovierung als Vier-Sterne-Hotel.",
-  "Nach dem Novi list kaufte der Investmentfonds ECM Partners das frühere Novi Resort und begann im Herbst 2024 mit dem Umbau. Im Dezember 2024 wurde ein Franchisevertrag mit Accor geschlossen, das Haus wurde als Mövenpick Hotel und Residences Kvarner Bay mit 198 Zimmern und 304 Residenzen wieder eröffnet.",
-  "Für den Zeitraum 1. Januar bis 13. Juli 2026 meldete der Novi list 56.162 Ankünfte und 224.281 Übernachtungen. Deutschland blieb der wichtigste Herkunftsmarkt."
- ],
- "sights": [
-  {
-   "name": "Promenade und Blick zurück",
-   "text": "Von der Promenade aus sehen Sie Hafen, Strand und Insel. Die großen Hotels liegen außerhalb der Altstadt.",
-   "look": "Planen Sie für Abendspaziergang und Gastronomie Zeit ein. Preise und Öffnungszeiten vor Ort prüfen.",
-   "nav": "Novi Vinodolski korzo, Croatia",
-   "audioText": "Sie sind am Ende der Tour. Von hier sehen Sie, wie Novi heute aussieht: Hafen, Strand, Insel, Hotels. 2018 öffnete das Hotel Lišanj nach seiner Renovierung als Vier-Sterne-Hotel. Das frühere Novi Resort, das von 1997 bis 2006 mit eintausendachthundertsechs Betten gebaut wurde, wurde vom Investmentfonds ECM Partners gekauft, ab Herbst 2024 umgebaut und als Mövenpick Hotel und Residences Kvarner Bay neu eröffnet. Nach einem Bericht von Juli 2026 gab es von Januar bis zum dreizehnten Juli sechsundfünfzigtausendeinhundertzweiundsechzig Ankünfte und zweihundertvierundzwanzigtausendzweihunderteinundachtzig Übernachtungen, wobei Deutschland der wichtigste Markt blieb. Nehmen Sie sich jetzt Zeit, den Blick auf die Bucht noch einmal zu genießen."
-  }
- ],
- "stories": [],
- "audio": [
+  ],
   [
    "Wiederaufbau und neue Hotels",
    "Nach dem Krieg erhielt Novi 1992 wieder Stadtrecht. Von 1997 bis 2006 wurde das Novi Resort mit eintausendachthundertsechs Betten gebaut. Es entstand nach dem Novi list aus der früheren Anlage Zagori. Nach einem Bericht von 2018 gab es Probleme mit der Investition. 2018 öffnete das Hotel Lišanj nach der Renovierung als Vier-Sterne-Hotel. Nach der Stadtchronik wurde das Hotel Klek 2012 abgerissen. Zu den Hotels San Marino und Slavuj habe ich keinen aktuellen Stand. Für San Marino wurde 2018 ein baldiger Baubeginn erwartet. Den heutigen Zustand sehen Sie vor Ort. Ein Raumordnungsplan von 2018 sah zwischen Hafen und Lišanj eine Zone für Vier-Sterne-Hotels vor, mit zwei geplanten Häusern von je zweihundert Zimmern. Ob diese Pläne umgesetzt wurden, habe ich nicht geprüft."

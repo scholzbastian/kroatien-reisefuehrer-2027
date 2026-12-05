@@ -200,7 +200,7 @@ async function decorate(){
   tp.dataset.done='1';
   const ids=tp.dataset.places.split(',').filter(Boolean);
   const files=[];
-  ids.forEach(pid=>Object.keys(KATRIN_MP3).forEach(k=>{if(k.split(':')[1]===pid)files.push(KATRIN_MP3[k].url)}));
+  ids.forEach(pid=>Object.keys(KATRIN_MP3).forEach(k=>{if(k.split(':')[1]===pid&&!files.includes(KATRIN_MP3[k].url))files.push(KATRIN_MP3[k].url)}));
   const cached=await cachedSet();
   const have=files.filter(u=>cached.has(urlName(u))).length;
   tp.querySelector('.off-count').textContent=files.length?`${have} von ${files.length} Hörkapiteln dieser Tour liegen offline auf dem iPhone.`:'Für diese Tour gibt es keine MP3s.';
@@ -213,7 +213,7 @@ async function offlineTour(tourId){
  const st=$('.tour-offline .off-count');const say=s=>{if(st)st.textContent=s};
  if(!('caches' in window)||!window.isSecureContext){say('Offline-Speichern geht nur auf der veröffentlichten https-Seite.');return}
  const ids=routePlaces(t).map(p=>p.id);
- const files=[];ids.forEach(pid=>Object.keys(KATRIN_MP3).forEach(k=>{if(k.split(':')[1]===pid)files.push(KATRIN_MP3[k].url)}));
+ const files=[];ids.forEach(pid=>Object.keys(KATRIN_MP3).forEach(k=>{if(k.split(':')[1]===pid&&!files.includes(KATRIN_MP3[k].url))files.push(KATRIN_MP3[k].url)}));
  try{
   const cache=await caches.open(AMALA_OFFLINE_CACHE);let n=0,fail=0;
   for(const u of files){

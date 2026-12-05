@@ -21,13 +21,13 @@ function appleNav(search,mode='driving'){return 'https://maps.apple.com/?daddr='
 function googleWalk(search){return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(search)+'&travelmode=walking'}
 function btn(label,action,value,kind='primary',other=''){return `<button type="button" class="btn ${kind}" data-action="${h(action)}" data-value="${attr(value??'') }" ${other}>${label}</button>`}
 function navButton(p,sm=false){return `<a class="btn ${sm?'small':'primary'}" href="${attr(urlNav(p.nav))}" target="_blank" rel="noopener noreferrer">↗ Navigation starten</a>`}
-function label(p){return p.required?'<span class="pill mandatory">● Pflichtziel</span>':'<span class="pill optional">◇ Optional</span>'}
+function label(p){return p.required?'<span class="pill mandatory">● Pflichtziel</span>':`<span class="pill optional">◇ Optional · Tour ${p.tour.slice(1)}</span>`}
 function image(p,cls='card-img'){return `<img class="${cls}" src="${photoLocal(p)}" alt="Mediterrane Reiseillustration zu ${attr(p.name)} – kein dokumentarisches Foto" loading="lazy">`}
 function pCard(p,small=false){
  const visited=state.visit.has(p.id),favorite=state.favorites.has(p.id),added=state.added.has(p.id);
  return `<article class="card place-card ${visited?'mark-done':''}">
   <div class="relative">${image(p,'card-img')}<span class="photo-tag">Illustration</span></div>
-  <div class="card-pad"><div class="kicker">${h(tourById(p.tour).name)} · ${p.required?'Pflichtziel':'freiwillig'}</div>
+  <div class="card-pad"><div class="kicker">${placeTag(p)}</div>
   <h3>${h(p.name)}</h3><p class="card-subtitle">${h(p.label)}</p>
   <div class="card-quick"><span>⏱ ${h(p.min)} Min.</span>${visited?'<span class="card-check">✓ Besucht</span>':''}</div>
   <div class="actions card-actions">${btn('Ort öffnen','place',p.id,'primary small')}${btn('Gehführung','walk-start',p.id,'soft small')}
@@ -94,7 +94,7 @@ function routeUrl(t){return routeSegments(t)[0].url;}
 function renderTour(id){
  let t=tourById(id)||TRAVEL.tours[0],fixed=t.stops.map(byId),opts=t.optional.map(byId);
  return `<div class="page tour-detail"><div class="page-header"><div class="eyebrow">Dein Ausflug · ${h(dayLabel(state.dates[t.id]||t.date))}</div><h1>${h(t.name)}</h1><p class="muted">${h(t.subtitle)}</p></div>
- <div class="detail-hero"><img src="${photoLocal(fixed[0])}" alt="Reiseillustration zur Tour"><div class="detail-hero-text"><span class="pill">${h(t.duration)}</span><h2>${h(t.stops.length>4?t.stops.length+' Stationen zu Fuß':t.stops.map(id=>byId(id)?.name).join(' · '))}</h2></div></div>
+ <div class="detail-hero"><img src="assets/tour-${t.id}.jpg" alt="Illustration zur Tour"><div class="detail-hero-text"><span class="pill">${h(t.duration)}</span><h2>${h(t.stops.length>4?t.stops.length+' Stationen zu Fuß':t.stops.map(id=>byId(id)?.name).join(' · '))}</h2></div></div>
  <div class="stats"><span class="stat">🚗 ${h(t.drive)}</span><span class="stat">${t.stops.length} Pflichtziele</span></div>
  <div class="actions tour-primary-actions">${routeSegments(t).map((r,i)=>`<a class="btn ${i===0?'primary':'soft'}" href="${attr(r.url)}" target="_blank" rel="noopener noreferrer">↗ ${h(r.label)}</a>`).join('')}${btn('Alle Ziele auf echter Karte','map-tour',t.id,'ghost')}${btn('Erstes Ziel öffnen','place',t.stops[0],'ghost')}</div>
  ${routeSegments(t).length>1?'<p class="fine">Zusatzstopps sind enthalten. Google Maps begrenzt Zwischenziele im mobilen Browser; deshalb ist die Route in zwei Abschnitte geteilt. Nach Teil 1 Teil 2 öffnen.</p>':''}
@@ -112,10 +112,10 @@ function renderPlaces(){
  let filtered=filterPlaces();return `<div class="page"><div class="page-header"><div class="eyebrow">Dein Kulturreiseführer</div><h1>Orte entdecken</h1>
  <p class="muted">Wähle einen Ort und starte dort die Führung zu Fuß.</p></div>
  <input class="search" id="placeSearch" type="search" placeholder="Ort oder Geschichte suchen" value="${attr(state.search)}" aria-label="Sehenswürdigkeiten suchen">
- <div class="filter-bar">${[['all','Alle'],['required','Pflicht'],['optional','Optional'],['favorites','♡ Gemerkt'],['visited','✓ Besucht']].map(([val,text])=>btn(text,'filter',val,state.filter===val?'primary small':'ghost small')).join('')}</div>
+ <div class="filter-bar">${[['all','Alle'],['t1','Tour 1'],['t2','Tour 2'],['t3','Tour 3'],['t4','Tour 4'],['optional','Optional · nicht in der Tour'],['favorites','♡ Gemerkt'],['visited','✓ Besucht']].map(([val,text])=>btn(text,'filter',val,state.filter===val?'primary small':'ghost small')).join('')}</div>
  <div id="catalog" class="two-col">${filtered.length?filtered.map(p=>pCard(p,true)).join(''):'<div class="empty">Hier ist noch kein Ort. Bitte Filter ändern.</div>'}</div></div>`;
 }
-function filterPlaces(){let s=state.search.trim().toLowerCase();return PLACES.filter(p=>(state.filter==='all'||state.filter==='required'&&p.required||state.filter==='optional'&&!p.required||state.filter==='favorites'&&state.favorites.has(p.id)||state.filter==='visited'&&state.visit.has(p.id))&&(!s||`${p.name} ${p.intro} ${p.label} ${p.history.join(' ')}`.toLowerCase().includes(s)))}
+function filterPlaces(){let s=state.search.trim().toLowerCase();return PLACES.filter(p=>(state.filter==='all'||/^t\d$/.test(state.filter)&&p.tour===state.filter||state.filter==='required'&&p.required||state.filter==='optional'&&!p.required||state.filter==='favorites'&&state.favorites.has(p.id)||state.filter==='visited'&&state.visit.has(p.id))&&(!s||`${p.name} ${p.intro} ${p.label} ${p.history.join(' ')}`.toLowerCase().includes(s)))}
 function sourceLinks(keys){return keys.map(id=>SOURCES.find(s=>s[0]===id)).filter(Boolean).map(s=>`<a target="_blank" rel="noopener" href="${attr(s[2])}">${h(s[1])}</a>`).join('')}
 function gallery(p){
  return `<div class="gallery"><figure>${image(p,'card-img')}<figcaption>Illustration für deinen Offline-Reiseplan</figcaption></figure>
@@ -148,7 +148,7 @@ function renderPlace(id){
  <div class="place-library"><h2>Wissen & Nachschlagen</h2><p class="muted">Alle ausführlichen Informationen bleiben erhalten. Öffne einfach den Abschnitt, der dich interessiert.</p>
  <details class="content-fold"><summary>Sehenswürdigkeiten (${p.sights.length})</summary>
  ${p.sights.map((s,i)=>`<details class="sight-fold" id="spot-${i}"><summary><span class="sight-number">${i+1}</span> ${h(s.name)}</summary>
- <div class="sight-inner"><p>${h(s.text)}</p><div class="look"><strong>Das erkennst du hier</strong><p>${h(s.look)}</p></div>
+ <div class="sight-inner"><p>${h(s.text)}</p><div class="look"><strong>Das erkennst du hier</strong><p>${h(s.look)}</p></div>${sightPhotos(p.id,i)}
  <div class="actions"><a class="btn small ghost" target="_blank" rel="noopener noreferrer" href="${attr(googleWalk(s.nav||p.nav))}">↗ Google Fußweg</a><a class="btn small ghost" target="_blank" rel="noopener noreferrer" href="${attr(appleNav(s.nav||p.nav,'walking'))}">↗ Apple Fußweg</a>${btn('▶ Geschichte anhören','play-chapter',p.id+':'+(p.audio.length+i),'soft small')}</div>
  <details class="spoken-text"><summary>Erzähltext mitlesen</summary><div class="spoken-copy">${h(s.audioText)}</div></details>
  ${!s.nav?'<p class="fine">Ohne verifizierten Einzelpunkt: Google Maps verwendet den allgemeinen Ort als Ziel.</p>':''}</div></details>`).join('')}</details>
@@ -181,7 +181,7 @@ function renderMap(){
  <div class="actions">${btn(mapShowStationPins?'✓ Einzelne Gehstationen':'Gehstationen anzeigen','map-stations','','ghost small')}${btn('◎ Standort anzeigen','near','','soft small')}${btn('Karte neu laden','map-retry','','ghost small')}${btn('Alle Markierungen als KML','export-kml','','ghost small')}</div>
  <p class="fine">Die Karte zeigt ${ps.length} Ausflugsziele, bei eingeschalteten Gehstationen zusätzlich nur einzeln dokumentierte GPS-Punkte. Hauptort-Markierungen ersetzen keine genaue Hausnummer. Kartendaten © OpenStreetMap-Mitwirkende. Kartenkacheln und Navigation benötigen Internet; beim Laden gehen technische Verbindungsdaten an OpenStreetMap bzw. beim Öffnen an Google oder Apple.</p>
  <details class="content-fold map-place-list" open><summary>Alle ${ps.length} Ziele mit Navigation</summary><div class="compact-destinations">
- ${ps.map(p=>`<div class="compact-destination map-destination"><span><strong>${state.visit.has(p.id)?'✓ ':''}${h(p.name)}</strong><small>${h(tourById(p.tour).name)} · ${p.required?'Pflicht':'Optional'}${p.id==='gradina'?' · Navi zum Friedhof':''}</small></span><div class="map-place-actions">${btn('Details','place',p.id,'ghost small')}${mapChoiceLinks(p)}</div></div>`).join('')}
+ ${ps.map(p=>`<div class="compact-destination map-destination"><span><strong>${state.visit.has(p.id)?'✓ ':''}${h(p.name)}</strong><small>${placeTag(p)}${p.id==='gradina'?' · Navi zum Friedhof':''}</small></span><div class="map-place-actions">${btn('Details','place',p.id,'ghost small')}${mapChoiceLinks(p)}</div></div>`).join('')}
  </div></details>
  <p class="fine">Eine einzelne Google-Maps-Webadresse kann nicht zuverlässig alle zehn getrennten Pins anzeigen. In dieser Karte sind alle Ziele gleichzeitig sichtbar. Der KML-Export kann zusätzlich in Google My Maps importiert werden; das erfordert dort ein Google-Konto.</p></div>`;
 }
@@ -213,7 +213,7 @@ function drawRealMap(){
   for(const p of mapPlaces()){
    if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;
    const visited=state.visit.has(p.id);
-   const pin=L.divIcon({className:'guide-map-icon',html:`<span class="guide-map-pin ${visited?'visited':''} ${!p.required?'optional':''}" style="--pin-color:${colorByTour[p.tour]}" aria-hidden="true">${visited?'✓':'●'}</span>`,iconSize:[36,43],iconAnchor:[18,38],popupAnchor:[0,-34]});
+   const pin=L.divIcon({className:'guide-map-icon',html:`<span class="guide-map-pin ${visited?'visited':''} ${!p.required?'optional':''}" style="--pin-color:${colorByTour[p.tour]}" aria-hidden="true">${visited?'✓':pinNo(p)}</span>`,iconSize:[36,43],iconAnchor:[18,38],popupAnchor:[0,-34]});
    const marker=L.marker([p.lat,p.lon],{icon:pin,title:p.name,alt:p.name,keyboard:true}).addTo(m);
    marker.bindPopup(`<div class="map-popup"><strong>${h(p.name)}</strong><small>${p.required?'Pflichtziel':'Optional'}${visited?' · ✓ besucht':''}${p.id==='gradina'?' · Navigation zum Friedhof':''}</small><div class="actions">${btn('Reiseführer','place',p.id,'soft small')}${mapChoiceLinks(p)}</div></div>`,{maxWidth:290});
    if(mapFocusId===p.id){marker.openPopup();}
@@ -230,12 +230,13 @@ function drawRealMap(){
     pin.addTo(m).bindPopup(`<div class="map-popup"><strong>${h(g.label)}</strong><small>Einzelne Gehstation · ${h(p.name)}</small><div class="actions"><a class="btn small primary" target="_blank" rel="noopener noreferrer" href="${attr(googleWalk(target))}">Google Fußweg</a><a class="btn small ghost" target="_blank" rel="noopener noreferrer" href="${attr(appleNav(target,'walking'))}">Apple Fußweg</a>${btn('Gehführung','walk-start',p.id,'ghost small')}</div></div>`);
    }
   }
+  drawTourLine(m);
   if(state.nearby){
    const c=state.nearby.coords;if(c&&Number.isFinite(c.latitude)&&Number.isFinite(c.longitude)){
     L.circleMarker([c.latitude,c.longitude],{radius:7,color:'#fff',weight:3,fillColor:'#e67a49',fillOpacity:1}).addTo(m).bindTooltip('Dein Standort (freigegeben)');
    }
   }
-  if(plotted.length)m.fitBounds(L.latLngBounds(plotted).pad(.18),{maxZoom:13});
+  if(plotted.length)m.fitBounds(L.latLngBounds(plotted).pad(.18),{maxZoom:mapFilter==='all'?13:16});
   else m.setView([45.12,14.75],9);
   setTimeout(()=>{if(leafletMap===m)m.invalidateSize()},120);
  }catch(e){if(m)try{m.remove()}catch{}leafletMap=null;holder.innerHTML='<p class="map-placeholder">Karte nicht verfügbar. Die Navigation zu allen Orten findest du darunter.</p>';console.warn('Karte:',e)}

@@ -45,41 +45,23 @@ const WALK_GROUPS={
   {parts:[0],label:'Bunkerreste – nur von außen',poi:true,hint:'Keine Bunker betreten und nicht abseits der Wege gehen.'},
   {parts:[1],label:'Gedenken und Blick Richtung Senj',poi:true,hint:'Respektvoller Halt, danach vorsichtig weiterfahren.'}
  ],
- noviankunft:[
-  {parts:[0],label:"Orientierung am Startpunkt",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novikastel:[
-  {parts:[0],label:"Der Kaštel von außen und innen",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novikirche:[
-  {parts:[0],label:"Kirche, Turm und Dreifaltigkeitskirche",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novialtstadt:[
-  {parts:[0],label:"Park Ivan Mažuranić und das Haus der Brüder",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ novistadt:[
+  {parts:[0],label:"Orientierung am Startpunkt",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[1],label:"Der Kaštel von außen und innen",coords:[45.12853,14.78911],source:"novi_novikastel",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[2],label:"Kirche, Turm und Dreifaltigkeitskirche",coords:[45.12869,14.78756],source:"novi_novikirche",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[3],label:"Park Ivan Mažuranić und das Haus der Brüder",coords:[45.124,14.796528],source:"novi_novialtstadt",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."}
  ],
  novihafen:[
-  {parts:[0],label:"Mole, Hafenbecken und Blick auf die Insel",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- noviinsel:[
-  {parts:[0],label:"Kirche, Thunfischturm und Windrose",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+  {parts:[0],label:"Mole, Hafenbecken und Blick auf die Insel",coords:[45.127756,14.787406],source:"novi_novihafen",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[1],label:"Kirche, Thunfischturm und Windrose",coords:[45.1215,14.801333],source:"novi_noviinsel",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."}
  ],
  novilisanj:[
-  {parts:[0],label:"Das Hotel und seine Anbauten",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novistrand:[
-  {parts:[0],label:"Strandabschnitt und Promenade",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novipost:[
-  {parts:[0],label:"Post und Touristenbüro",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novi80er:[
-  {parts:[0],label:"Spurensuche in den Achtzigern",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- novikrieg:[
-  {parts:[0],label:"Ein Ort des Gedenkens",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
- ],
- noviheute:[
-  {parts:[0],label:"Promenade und Blick zurück",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+  {parts:[0],label:"Das Hotel und seine Anbauten",coords:[45.12458,14.79389],source:"novi_novilisanj",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[1],label:"Strandabschnitt und Promenade",coords:[45.1235,14.7968],source:"novi_novistrand",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[2],label:"Post und Touristenbüro",coords:[45.125028,14.793778],source:"novi_novipost",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[3],label:"Spurensuche in den Achtzigern",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[4],label:"Ein Ort des Gedenkens",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."},
+  {parts:[5],label:"Promenade und Blick zurück",hint:"Hörtext hören und die Umgebung ansehen. Gehen Sie von der vorherigen Station zu Fuß weiter."}
  ],
  svetijuraj:[
   {parts:[0,2],label:'Hafen von Sveti Juraj',poi:true,hint:'Stellen Sie sich in einen öffentlich zugänglichen Bereich des kleinen Hafens.'},
@@ -157,7 +139,7 @@ function walkRenderPanel(p){
  `<div class="walkguide-live" aria-live="polite"><div class="guide-steps">${finished?'Führung beendet':`Station ${walkState.step+1} von ${steps.length}`}</div>
  <h3>${finished?'Alle Stationen besucht':h(cur.label)}</h3>${!finished&&cur.optional?'<span class="pill optional">Freiwilliger Zusatzstopp</span>':''}
  ${finished?'<p>Du hast die Gehführung abgeschlossen. Du kannst sie erneut starten oder weitere Orte entdecken.</p>':
- `<p>${h(cur.hint)}</p>${cur.coords?`<div class="walkguide-distance">${h(walkDistanceLabel(cur))}</div>`:''}
+ `<p>${h(cur.hint)}</p>${walkPhotos(cur)}${cur.coords?`<div class="walkguide-distance">${h(walkDistanceLabel(cur))}</div>`:''}
  <div class="actions walk-primary"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${attr(walkTargetUrl(cur))}">↗ Google ${cur.mode==='driving'?'Autofahrt':'Fußweg'}</a>
  <a class="btn ghost" target="_blank" rel="noopener noreferrer" href="${attr(appleNav(cur.coords?cur.coords.join(','):cur.target,cur.mode))}">↗ Apple ${cur.mode==='driving'?'Auto':'Fußweg'}</a>
  ${btn('▶ Hier erzählen','walk-arrived','','coral')}</div><div class="walk-secondary actions">${walkState.step>0?btn('← Zurück','walk-prev','','ghost small'):''}${btn('Station überspringen','walk-next','','ghost small')}</div>`}
