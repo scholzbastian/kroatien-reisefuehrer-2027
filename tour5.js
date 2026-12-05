@@ -17,6 +17,15 @@ if(miss.length){
  document.body.prepend(bar);document.getElementById('k27fix').onclick=()=>{try{sessionStorage.removeItem('k27-repair')}catch{}repair().then(()=>location.reload())};return;
 }
 
+
+/* ---- Route: ein Knopf statt Teil 1 / Teil 2 ---- */
+routeSegments=function(t){
+ let ps=routePlaces(t);ps=ps.filter(p=>!(p.id==='utvrdavratnik'&&ps.some(q=>q.id==='motelvratnik')));
+ const stops=ps.map(p=>p.nav),base=TRAVEL.base;
+ if(stops.length<=3)return [{label:'Tagesroute in Google Maps',url:googleRoute(base,base,stops)}];
+ if(stops.length===4)return [{label:'Route zu den Zielen',url:googleRoute(base,stops[3],stops.slice(0,3))},{label:'Rückfahrt nach Novi Vinodolski',url:googleRoute(stops[3],base)}];
+ const first=stops.slice(0,4);return [{label:'Route Teil 1',url:googleRoute(base,first[3],first.slice(0,3))},{label:'Route Teil 2 und Rückfahrt',url:googleRoute(first[3],base,stops.slice(4))}];
+};
 /* ---- Touren-Seite ---- */
 window.renderToursPage=function(){
  return `<div class="page"><div class="eyebrow">Fünf Touren · du entscheidest, wann</div><h1>Meine Touren</h1>
@@ -33,7 +42,7 @@ window.renderTour=function(id){
  <div class="stats"><span class="stat">🚗 ${e(t.drive)}</span><span class="stat">${t.stops.length} ${t.stops.length===1?'Ziel':'Ziele'}</span></div>
  ${doneBox(t.id)}
  <div class="actions tour-primary-actions">${routeSegments(t).map((r,i)=>`<a class="btn ${i===0?'primary':'soft'}" href="${attr(r.url)}" target="_blank" rel="noopener noreferrer">↗ ${e(r.label)}</a>`).join('')}${btn('Alle Ziele auf echter Karte','map-tour',t.id,'ghost')}${btn('Erstes Ziel öffnen','place',t.stops[0],'ghost')}</div>
- ${routeSegments(t).length>1?'<p class="fine">Google Maps begrenzt Zwischenziele im mobilen Browser; deshalb ist die Route in zwei Abschnitte geteilt. Nach Teil 1 Teil 2 öffnen.</p>':''}
+ ${routeSegments(t).length>1?'<p class="fine">Google Maps erlaubt im mobilen Browser höchstens drei Zwischenziele. Die Route führt deshalb bis zum letzten Ziel; die Rückfahrt öffnest du mit dem zweiten Knopf.'+(t.id==='t1'?' Motel und Bunker am Vratnik-Pass liegen rund 150 m auseinander, die Route führt zum Parkplatz dort.':'')+'</p>':''}
  <h2 class="subheading">Ziele in Reihenfolge</h2><div class="two-col">${fixed.map(p=>pCard(p,true)).join('')}</div>
  <details class="content-fold" style="margin-top:22px"><summary>Zeitplan und Fahrzeiten</summary>
  <div class="timeline">${t.schedule.map(([time,desc])=>`<div class="timeline-item"><div class="timeline-time">${e(time)}</div><div class="timeline-desc">${e(desc)}</div></div>`).join('')}</div>
@@ -42,7 +51,7 @@ window.renderTour=function(id){
 };
 /* ---- Extras ---- */
 const CATS=[['essen','Essen'],['cafe','Café · Eis'],['regen','Regen'],['feste','Feste · Märkte'],['schiff','Schiff']];
-const INTRO={essen:'Bewertung und Preisklasse nach Tripadvisor (Stand 05.12.2026). Fast alle liegen in der mittleren Preisklasse. Ćevapčići, Ražnjići oder Oktopus bitte vor Ort in der Karte suchen.',cafe:'Cafés, Bars und Eisdielen aus deinem Entdeckerkatalog.',regen:'Museen und Indoor-Ziele für Regentage. Fahrzeiten ab Novi, teils geschätzt. Öffnung für August 2027 vorab prüfen.',feste:'Veranstaltungen für August 2027 stehen oft noch nicht fest. Datum prüfen, bevor du planst.',schiff:'Nur bei passendem Wetter und ruhiger See, nicht als Regenprogramm.'};
+const INTRO={essen:'Bewertung und Preisklasse nach Tripadvisor (Stand 05.12.2026). Fast alle liegen in der mittleren Preisklasse. Ćevapčići, Ražnjići oder Oktopus bitte vor Ort in der Karte suchen.',cafe:'Cafés, Bars und Eisdielen aus deinem Entdeckerkatalog.',regen:'Museen und Indoor-Ziele für Regentage. Fahrzeiten ab Novi Vinodolski, teils geschätzt. Öffnung für August 2027 vorab prüfen.',feste:'Veranstaltungen für August 2027 stehen oft noch nicht fest. Datum prüfen, bevor du planst.',schiff:'Nur bei passendem Wetter und ruhiger See, nicht als Regenprogramm.'};
 let exCat='essen';
 const TK='kroatien2027-termine';
 let TERM=null,TERM_LIVE=false;
