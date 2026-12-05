@@ -36,12 +36,12 @@ window.renderToursPage=function(){
 /* ---- Tour-Detail ---- */
 window.renderTour=function(id){
  const t=tourById(id)||TRAVEL.tours[0],fixed=t.stops.map(byId);
- return `<div class="page tour-detail"><div class="page-header"><div class="eyebrow">Tour ${t.id.slice(1)}</div><h1>${e(t.name)}</h1><p class="muted">${e(t.subtitle)}</p></div>
- <div class="detail-hero"><img src="assets/tour-${t.id}.jpg" alt="Illustration zur Tour"><div class="detail-hero-text"><span class="pill">${e(t.duration)}</span></div></div>
- <div class="time-box"><strong>${e(t.duration)}</strong><span>${e(t.breakdown)}</span></div>
- <div class="stats"><span class="stat">🚗 ${e(t.drive)}</span><span class="stat">${t.stops.length} ${t.stops.length===1?'Ziel':'Ziele'}</span></div>
- ${doneBox(t.id)}
- <div class="actions tour-primary-actions">${routeSegments(t).map((r,i)=>`<a class="btn ${i===0?'primary':'soft'}" href="${attr(r.url)}" target="_blank" rel="noopener noreferrer">↗ ${e(r.label)}</a>`).join('')}${btn('Alle Ziele auf echter Karte','map-tour',t.id,'ghost')}${btn('Erstes Ziel öffnen','place',t.stops[0],'ghost')}</div>
+ return `<div class="page tour-detail"><article class="card tour-card tour-head ${isDone(t.id)?'is-done':''}"><div class="relative"><img class="card-img" src="assets/tour-${t.id}.jpg" alt="Illustration zur Tour ${attr(t.name)}"><span class="photo-tag">Illustration</span></div>
+ <div class="card-pad tour-pad" style="border-top:5px solid ${colorByTour[t.id]}"><div class="kicker">Tour ${t.id.slice(1)} · ${e(t.duration)}</div>
+ <h1 style="font-size:1.9rem;margin:6px 0 10px">${e(t.name)}</h1><p>${e(t.subtitle)}</p>
+ <p class="tour-stops">${t.id==='t4'?t.stops.length+' Orte zu Fuß':t.stops.map(i=>e(byId(i)?.name)).join(' · ')}</p>
+ <p class="fine">${e(t.breakdown)}<br>🚗 ${e(t.drive)}</p>${doneBox(t.id)}
+ <div class="actions tour-primary-actions">${routeSegments(t).map((r,i)=>`<a class="btn ${i===0?'primary':'soft'}" href="${attr(r.url)}" target="_blank" rel="noopener noreferrer">↗ ${e(r.label)}</a>`).join('')}${btn('Alle Ziele auf echter Karte','map-tour',t.id,'ghost')}</div></div></article>
  ${routeSegments(t).length>1?'<p class="fine">Google Maps erlaubt im mobilen Browser höchstens drei Zwischenziele. Die Route führt deshalb bis zum letzten Ziel; die Rückfahrt öffnest du mit dem zweiten Knopf.'+(t.id==='t1'?' Motel und Bunker am Vratnik-Pass liegen rund 150 m auseinander, die Route führt zum Parkplatz dort.':'')+'</p>':''}
  <h2 class="subheading">Ziele in Reihenfolge</h2><div class="two-col">${fixed.map(p=>pCard(p,true)).join('')}</div>
  <details class="content-fold" style="margin-top:22px"><summary>Zeitplan und Fahrzeiten</summary>

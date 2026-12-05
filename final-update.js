@@ -234,7 +234,7 @@ function injectTourOffline(){
  box.innerHTML=`<div class="eyebrow">Offline-Kontrolle</div><p class="off-count">Prüfe …</p><div class="off-track"><div class="off-bar"></div></div><div class="actions"><button type="button" class="btn soft small" data-action="offline-tour" data-value="${attr(t.id)}">Diese Tour offline speichern</button></div>`;
  const c=$('#content .page')||$('#content');
  const h1=c.querySelector('h1');
- if(h1&&h1.parentNode)h1.parentNode.insertBefore(box,h1.nextSibling);else c.prepend(box);
+ const hd=c.querySelector('.tour-head');if(hd)hd.parentNode.insertBefore(box,hd.nextSibling);else if(h1&&h1.parentNode)h1.parentNode.insertBefore(box,h1.nextSibling);else c.prepend(box);
 }
 
 /* ---------- Unterwegs-Modus + Parkplatz ---------- */
