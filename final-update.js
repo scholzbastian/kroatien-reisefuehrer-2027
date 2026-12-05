@@ -166,7 +166,7 @@ renderSettings=function(){
  _settings();
  const root=$('#settingsContent');if(!root)return;
  const v=root.querySelector('.voice-setting');
- if(v)v.outerHTML=`<div class="setting"><div class="eyebrow">Audioguide · Sprecherin</div><h3>Amala</h3><p class="muted" style="font-size:.88rem;margin:5px 0 0">Alle 159 Hörkapitel sind als Amala-Aufnahme in der App. Es wird keine Computerstimme verwendet. Fehlt eine Aufnahme, bleibt der Text zum Lesen.</p></div><div class="setting"><div class="eyebrow">Offline</div><p class="muted" style="font-size:.88rem;margin:5px 0 10px">Speichere die Hörkapitel auf dein iPhone, solange du WLAN hast.</p><div class="actions"><button type="button" class="btn coral" data-action="offline-all">159 MP3s offline speichern</button></div><small id="amala-offline-status"></small></div>`;
+ if(v)v.outerHTML=`<div class="setting"><div class="eyebrow">Audioguide · Sprecherin</div><h3>Amala</h3><p class="muted" style="font-size:.88rem;margin:5px 0 0">Alle 204 Hörkapitel sind als Amala-Aufnahme in der App. Es wird keine Computerstimme verwendet. Fehlt eine Aufnahme, bleibt der Text zum Lesen.</p></div><div class="setting"><div class="eyebrow">Offline</div><p class="muted" style="font-size:.88rem;margin:5px 0 10px">Speichere die Hörkapitel auf dein iPhone, solange du WLAN hast.</p><div class="actions"><button type="button" class="btn coral" data-action="offline-all">204 MP3s offline speichern</button></div><small id="amala-offline-status"></small></div>`;
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action="offline-all"]');if(b&&typeof amalaOfflineSave==='function'){e.stopPropagation();amalaOfflineSave()}},true);
 
@@ -259,7 +259,7 @@ function renderOnroad(){
  let lastTxt='Noch nichts gehört.';
  if(last&&last.place){try{const p=byId(last.place),c=chaptersFor(p)[last.index];lastTxt=`${p.name} · ${c?.title||''}${last.t?' · bei '+fmt(last.t):''}`}catch{}}
  const parkTxt=park?`Gespeichert am ${new Date(park.t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}${park.acc?` · Genauigkeit ca. ${park.acc} m`:''}`:'Noch nicht gespeichert.';
- return `<div class="page onroad"><div class="page-header"><div class="eyebrow">Einfach · große Tasten</div><h1>Unterwegs</h1></div>
+ return `<div class="page onroad"><div class="page-header"><div class="eyebrow">Einfach · für unterwegs</div><h1>Unterwegs</h1></div>
  <button type="button" class="big-btn" data-action="onroad-resume"><span class="bb-t">Weiterhören</span><span class="bb-s">${h(lastTxt)}</span></button>
  <button type="button" class="big-btn" data-action="tab" data-value="audio"><span class="bb-t">Alle Hörführungen</span><span class="bb-s">Ort wählen und Kapitel starten</span></button>
  <button type="button" class="big-btn" data-action="tab" data-value="map"><span class="bb-t">Karte und Orte</span><span class="bb-s">Wo bin ich, was ist in der Nähe</span></button>
@@ -295,7 +295,7 @@ function injectHomeButton(){
  if(state.page!=='home'||$('.onroad-entry'))return;
  const c=$('#content .page')||$('#content');if(!c)return;
  const d=document.createElement('div');d.className='onroad-entry';
- d.innerHTML='<button type="button" class="big-btn" data-action="tab" data-value="onroad"><span class="bb-t">Unterwegs-Modus</span><span class="bb-s">Große Tasten · Weiterhören · Parkplatz</span></button>';
+ d.innerHTML='<button type="button" class="big-btn" data-action="tab" data-value="onroad"><span class="bb-t">Unterwegs-Modus</span><span class="bb-s">Weiterhören · Parkplatz · Navigation</span></button>';
  c.insertBefore(d,c.firstChild.nextSibling||null);
 }
 const _render2=render;

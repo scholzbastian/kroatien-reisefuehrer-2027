@@ -37,6 +37,50 @@ const WALK_GROUPS={
   {parts:[0,4],label:'Ausgangspunkt Okruglo groblje',coords:[45.13125,14.83405],source:'ledeniceCemetery',hint:'Beginnen Sie am kreisrunden Friedhof. Prüfen Sie Wegmarkierungen und Kondition, bevor Sie den steinigen Aufstieg beginnen.'},
   {parts:[1,2,3],label:'Gradina – Tor, Mauern und Terrassen',coords:[45.12991,14.83638],source:'ledeniceGradina',hint:'Folgen Sie dem markierten, steinigen Zustieg zur Ruine. Betreten Sie keine instabilen Mauern und verzichten Sie bei unsicheren Bedingungen auf den Aufstieg.'}
  ],
+ motelvratnik:[
+  {parts:[0],label:'Motel Vratnik – nur von der Straße',poi:true,hint:'Halten Sie nur an einer erlaubten, sicheren Stelle. Gebäude nicht betreten.'},
+  {parts:[1],label:'Passhöhe und Rückblick',poi:true,hint:'Kurzer Halt an sicherer Stelle; auf Wind und Verkehr achten.'}
+ ],
+ utvrdavratnik:[
+  {parts:[0],label:'Bunkerreste – nur von außen',poi:true,hint:'Keine Bunker betreten und nicht abseits der Wege gehen.'},
+  {parts:[1],label:'Gedenken und Blick Richtung Senj',poi:true,hint:'Respektvoller Halt, danach vorsichtig weiterfahren.'}
+ ],
+ noviankunft:[
+  {parts:[0],label:"Orientierung am Startpunkt",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novikastel:[
+  {parts:[0],label:"Der Kaštel von außen und innen",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novikirche:[
+  {parts:[0],label:"Kirche, Turm und Dreifaltigkeitskirche",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novialtstadt:[
+  {parts:[0],label:"Park Ivan Mažuranić und das Haus der Brüder",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novihafen:[
+  {parts:[0],label:"Mole, Hafenbecken und Blick auf die Insel",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ noviinsel:[
+  {parts:[0],label:"Kirche, Thunfischturm und Windrose",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novilisanj:[
+  {parts:[0],label:"Das Hotel und seine Anbauten",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novistrand:[
+  {parts:[0],label:"Strandabschnitt und Promenade",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novipost:[
+  {parts:[0],label:"Post und Touristenbüro",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novi80er:[
+  {parts:[0],label:"Spurensuche in den Achtzigern",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ novikrieg:[
+  {parts:[0],label:"Ein Ort des Gedenkens",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
+ noviheute:[
+  {parts:[0],label:"Promenade und Blick zurück",poi:true,hint:"Hörtext hören und die Umgebung ansehen."}
+ ],
  svetijuraj:[
   {parts:[0,2],label:'Hafen von Sveti Juraj',poi:true,hint:'Stellen Sie sich in einen öffentlich zugänglichen Bereich des kleinen Hafens.'},
   {parts:[1],label:'Kirche des heiligen Georg',hint:'Gehen Sie zur Kirche, sofern der Zugang offen und der kurze Weg gut begehbar ist.'}

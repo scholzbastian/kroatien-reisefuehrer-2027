@@ -1,5 +1,5 @@
 /* Offline PWA. Kein Tracking, kein Push, keine Server-Standortübermittlung. */
-const VERSION='kroatien2027-cache-final-159-20261204';
+const VERSION='kroatien2027-cache-final-204-20261205';
 const CORE=['./','./index.html','./styles.css','./data.js','./bonus-audio.js','./editorial-master.js','./story-audio.js','./app.js','./walking-guide.js','./katrin-audio.js','./katrin-player.js','./amala-offline.js','./final-update.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/hero-illustration.jpg','./assets/senj-illustration.jpg','./assets/nehaj-illustration.jpg','./assets/ledenice-illustration.jpg','./assets/bribir-illustration.jpg','./assets/drivenik-illustration.jpg','./assets/grobnik-illustration.jpg','./assets/haludovo-illustration.jpg','./assets/sea-illustration.jpg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kroatien2027-cache-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
