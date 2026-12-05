@@ -308,3 +308,5 @@ window.addEventListener('popstate',fromHash);window.addEventListener('hashchange
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 if('speechSynthesis'in window)speechSynthesis.addEventListener?.('voiceschanged',()=>{if(document.getElementById('settingsDialog').open)renderSettings()});
 fromHash();
+
+function placeTag(p){return h(tourById(p.tour).name)}function pinNo(){return '●'}function drawTourLine(){}function gpsCard(){return ''}

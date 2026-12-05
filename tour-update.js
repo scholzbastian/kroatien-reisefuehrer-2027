@@ -65,6 +65,21 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.id==='gpsPersist')watchGPS(el.checked);
  if(el.id==='wakePersist'){SV(WK,el.checked);if(el.checked)lock();else if(wake){wake.release();wake=null}notice(el.checked?'Bildschirm bleibt an, solange die App offen ist.':'Bildschirm darf wieder ausgehen.')}
 });
+const _rp=renderPlace;
+renderPlace=function(id){let s=_rp(id);const p=byId(id);if(!p||typeof sightPhotos!=='function')return s;
+ const g=p.sights.map((x,i)=>{const f=sightPhotos(p.id,i);return f?`<h3 class="foto-h">${i+1} · ${h(x.name)}</h3>${f}`:''}).join('');
+ if(!g)return s;return s.replace('<p class="place-lead">',`<details class="content-fold foto-fold" open><summary>📷 Das siehst du hier (Fotos)</summary>${g}</details><p class="place-lead">`)};
+const _rpl=renderPlaces;
+function groupedCatalog(){
+ return TRAVEL.tours.map(t=>{const all=PLACES.filter(p=>p.tour===t.id);const main=all.filter(p=>p.required),opt=all.filter(p=>!p.required);
+  return `<section class="tour-group" style="--tc:${colorByTour[t.id]}"><h2 class="tg-head"><span class="tag-t tag-${t.id}">Tour ${t.id.slice(1)}</span> ${h(t.name)}</h2>
+  <p class="tg-sub">In der Tour (${main.length})</p><div class="two-col">${main.map(p=>pCard(p,true)).join('')}</div>
+  ${opt.length?`<div class="tg-opt"><p class="tg-sub opt">➕ Zusätzlich, nicht in der Tour (${opt.length}) · nur wenn Zeit und Lust</p><div class="two-col">${opt.map(p=>pCard(p,true)).join('')}</div></div>`:''}</section>`}).join('')}
+renderPlaces=function(){let s=_rpl();
+ if(state.filter==='all'&&!state.search.trim()){s=s.replace(/<div id="catalog" class="two-col">[\s\S]*<\/div><\/div>$/,'<div id="catalog">'+groupedCatalog()+'</div></div>')}
+ return s};
+const _pc=pCard;
+pCard=function(p,small){let s=_pc(p,small);if(!p.required){s=s.replace('<article class="card place-card','<article class="card place-card extra-card').replace('<div class="relative">','<div class="relative"><span class="extra-badge">➕ Nicht in der Tour</span>')}return s};
 const _map=renderMap;
 renderMap=function(){return _map().replace('<div id="realMap"',gpsCard()+'<div id="realMap"')};
 try{render()}catch(e){console.warn(e)}
