@@ -22,7 +22,8 @@ render=function(){
 };
 const _go=go;
 go=function(page,id,scroll){
- if(page==='home'&&location.hash==='#packliste')page='pack';
+ /* nur beim Laden oder Vor/Zurück (Aufruf aus fromHash mit scroll=false) auf der Packliste bleiben */
+ if(page==='home'&&scroll===false&&location.hash==='#packliste')page='pack';
  if(page==='pack'){
   state.page='pack';state.place=null;state.tour=null;
   if(location.hash!=='#packliste'){try{history.pushState({},'','#packliste')}catch(e){}}
